@@ -1340,8 +1340,10 @@ for(const c of CATS){
  D[c].sec.forEach(([s,ns])=>ns.forEach(([t,k,p,m])=>{const id='n|'+c+'|'+t;ITEMS[id]={id,type:'n',cat:c,sec:s,t,k,p,m,z:(P[c]||{})[t]||'',ask:askable(t,k)}}));
  D[c].quiz.forEach(([q,o,a,e,oid,dom])=>{const id=oid||'q|'+c+'|'+q.slice(0,70);ITEMS[id]={id,type:'q',cat:c,q,o,a,e,dom}});
 }
+// a definition question is only asked if the text is not a bare list of names and 2 clean wrong answers exist
+Object.values(ITEMS).forEach(it=>{if(it.type!=='n'||!it.ask)return;const w=it.k.split(/[^\p{L}\p{N}\-]+/u).filter(x=>x.length>1);if(!w.length||w.filter(x=>/^\p{Lu}/u.test(x)).length/w.length>.4){it.ask=false;return}it.dis=distract(it);if(it.dis.length<2)it.ask=false});
 let st;try{st=JSON.parse(localStorage.getItem('rev-aws-qcm')||'null')}catch(e){}
-st=Object.assign({n:{},scope:'all',dur:10,goal:20,day:{d:0,done:0},streak:{n:0,last:0},exam:'',theme:'auto',sess:null},st||{});
+st=Object.assign({n:{},bad:{},scope:'all',dur:10,goal:20,day:{d:0,done:0},streak:{n:0,last:0},exam:'',theme:'auto',sess:null},st||{});
 const save=()=>{try{localStorage.setItem('rev-aws-qcm',JSON.stringify(st))}catch(e){}};
 const scopeCats=()=>st.scope==='all'?CATS:[st.scope];
 const inScope=it=>scopeCats().includes(it.cat);
@@ -1353,7 +1355,7 @@ function touchDay(){const d=today();if(st.day.d!==d)st.day={d,done:0}}
 
 // ---------- session ----------
 function build(n,onlyFails){
- const d=today(),pool=Object.values(ITEMS).filter(it=>inScope(it)&&(it.type==='q'||it.ask));
+ const d=today(),pool=Object.values(ITEMS).filter(it=>inScope(it)&&(it.type==='q'||it.ask)&&!st.bad[it.id]);
  const seenToday=it=>prog(it.id)&&prog(it.id).last===d;
  let pick=[];const add=arr=>{for(const x of arr){if(pick.length>=n)break;if(!pick.includes(x))pick.push(x)}};
  if(onlyFails)add(shuf(pool.filter(it=>prog(it.id)&&prog(it.id).b===1)));
@@ -1430,11 +1432,11 @@ function home(){
  </div>`;
  $('#bar').innerHTML=`<div style="margin-bottom:8px">${resume?`<button class="btn" id="newsess">Nouvelle</button><button class="btn pri" id="resume" style="flex:2">Reprendre · ${s.ids.length-s.i} restantes</button>`:`<button class="btn pri" id="start">Commencer</button>`}</div>${tabs('reviser')}`;
 }
+function inText(k,t){const C=inText.c||(inText.c={});return (C[t]||(C[t]=mtoks(t).map(w=>new RegExp('(?<![\\p{L}\\p{N}])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{N}])','iu')))).some(r=>r.test(k))}
+function distract(it){const same=Object.values(ITEMS).filter(x=>x.type==='n'&&x.id!==it.id&&x.cat===it.cat&&!inText(it.k,x.t)&&!inText(x.t,it.t));const sec=same.filter(x=>x.sec===it.sec);return sec.length>=2?sec:same}
 function opts3(it){
  if(it.type==='q'){const w=shuf(it.o.map((t,i)=>i).filter(i=>i!==it.a)).slice(0,2);return shuf([{t:it.o[it.a],ok:true}].concat(w.map(i=>({t:it.o[i],ok:false}))))}
- const same=Object.values(ITEMS).filter(x=>x.type==='n'&&x.id!==it.id&&x.cat===it.cat);
- let pool=same.filter(x=>x.sec===it.sec);if(pool.length<2)pool=same;
- const w=shuf(pool).slice(0,2);
+ const w=shuf(it.dis||distract(it)).slice(0,2);
  return shuf([{t:it.t,ok:true}].concat(w.map(x=>({t:x.t,ok:false}))));
 }
 function mtoks(t){const STOP=new Set('et vs ou de du des la le les l d en à a au aux pour par sur avec sans the of and for to un une aws amazon dans via sous plus moins'.split(' '));return [...new Set(t.split(/[\s,+:;()\/«»"’'.\-–—&]+/).map(w=>w.trim()).filter(w=>w.length>=2&&!STOP.has(w.toLowerCase())))].sort((a,b)=>b.length-a.length)}
@@ -1455,7 +1457,7 @@ function session(){
  const ex=!done?'':it.type==='n'?`<div class="exp" aria-live="polite"><b>${good?'Exact.':'Raté.'}</b> C’était <b style="display:inline">${esc(it.t)}</b>.${it.z?`<div class="punch">${esc(it.z)}</div>`:''}${it.p?`<div class="trap"><b>Piège</b>${esc(it.p)}</div>`:''}${it.m?`<div class="memo"><b>Mémo</b>${esc(it.m)}</div>`:''}</div>`
   :`<div class="exp" aria-live="polite"><b>${good?'Exact.':'Raté.'}</b> C’était « ${esc(it.o[it.a])} ».<div class="punch">${esc(it.e)}</div></div>`;
  $('#app').innerHTML=head+q+`<div class="opts${done?' done':''}">${cur.opts.map((o,i)=>{let c='',m='';if(done){if(o.ok){c='ok';m='✓ Bonne réponse'}else if(i===cur.pick){c='ko';m='✗ Ta réponse'}}return `<button data-o="${i}" class="${c}" ${done?'aria-disabled="true"':''}><span>${esc(o.t)}</span>${m?`<em>${m}</em>`:''}</button>`}).join('')}</div>${ex}`;
- $('#bar').innerHTML=`<div>${done?`<button class="btn dark" id="next">Continuer</button>`:`<button class="btn" disabled style="color:var(--mut)">Touche une des 3 réponses</button>`}</div>`;
+ $('#bar').innerHTML=`<div><button class="btn" id="flag" style="flex:0 0 auto;padding:0 16px" aria-label="Signaler cette question">⚑ Signaler</button>${done?`<button class="btn dark" id="next">Continuer</button>`:`<button class="btn" disabled style="color:var(--mut)">Touche une réponse</button>`}</div>`;
  try{window.scrollTo(0,0)}catch(x){}
 }
 function endView(){
@@ -1489,12 +1491,16 @@ function pieges(){
  $('#bar').innerHTML=`<div style="margin-bottom:8px"><button class="btn pri" id="trapsess">QCM sur ces pièges · 5 questions</button></div>`+tabs('pieges');
 }
 let armed=false,armT;
+function badList(){return Object.keys(st.bad).map(id=>{const it=ITEMS[id];if(!it)return '';return '- ['+D[it.cat].tab+'] '+(it.type==='n'?'Fiche « '+it.t+' » : '+it.k:it.q)}).filter(Boolean).join('\n')}
+function badView(){const n=Object.keys(st.bad).filter(id=>ITEMS[id]).length;if(!n)return '';return `<h2>Questions signalées (${n})</h2><p style="color:var(--mut);font-size:15px;margin-top:-4px">Elles ne sortent plus en révision ni en examen blanc. Copie la liste et envoie-la à Claude pour les corriger.</p><div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn pri" id="copybad">Copier la liste</button><button class="btn" id="unbad">Tout réactiver</button></div>`}
+function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:16px;right:16px;bottom:96px;z-index:50;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:15px;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
 function progres(){
  $('#app').className='';
  const rows=CATS.map(c=>{const L=Object.values(ITEMS).filter(it=>it.cat===c);const m=L.filter(it=>prog(it.id)&&prog(it.id).b>=3).length,seen=L.filter(it=>prog(it.id)).length;const p=Math.round(m/L.length*100);
   return `<div class="pg"><div class="l">${esc(D[c].name)}<span>${p} %</span></div><div class="track"><i style="width:${p}%"></i></div><small>${seen}/${L.length} vues · ${m} maîtrisées (niveau 3+) · ${esc(D[c].info)}</small>${D[c].dom.length?`<div class="doms">Poids à l’examen : ${D[c].dom.map(([n,w])=>esc(n)+' '+w+' %').join(' · ')}</div>`:''}</div>`}).join('');
  $('#app').innerHTML=`<h2>Progrès</h2><p style="color:var(--mut);font-size:15px;margin-top:-4px">Une notion « maîtrisée » a été réussie au moins 3 fois à des jours d’intervalle (1 j, 3 j, 7 j, 16 j, 35 j).</p>${rows}
  ${exHistory()}
+ ${badView()}
  <h2>Réglages</h2>
  <label class="field">Date de ton examen SAA<input type="date" id="exam" value="${esc(st.exam)}"></label>
  <label class="field">Objectif par jour<select id="goal">${[10,20,30,50].map(n=>`<option ${st.goal===n?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -1625,6 +1631,9 @@ document.body.addEventListener('click',e=>{
  if(b.id==='reveal'||b.id==='reveal2'){cur.rev=true;session();return}
  if(b.dataset.r!=null){grade(cur.id,+b.dataset.r);st.sess.i++;st.sess.t=Date.now();save();session();return}
  if(b.dataset.o!=null&&cur&&cur.pick==null){cur.pick=+b.dataset.o;const ok=cur.opts[cur.pick].ok;grade(cur.id,ok?2:0);try{navigator.vibrate&&navigator.vibrate(ok?10:[30,40,30])}catch(x){}session();return}
+ if(b.id==='flag'){const id=st.sess.ids[st.sess.i];st.bad[id]=Date.now();st.sess.i++;save();toast('Question signalée : elle ne reviendra plus. Liste dans Progrès.');session();return}
+ if(b.id==='copybad'){const t=badList();try{navigator.clipboard.writeText(t);toast('Liste copiée : colle-la à Claude.')}catch(x){}return}
+ if(b.id==='unbad'){st.bad={};save();progres();return}
  if(b.id==='next'){st.sess.i++;st.sess.t=Date.now();save();session();return}
  if(b.dataset.pi){const r=b.querySelector('.r');r.hidden=!r.hidden;b.setAttribute('aria-expanded',!r.hidden);return}
  if(b.id==='reset'){if(!armed){armed=true;progres();clearTimeout(armT);armT=setTimeout(()=>{armed=false;if(location.hash==='#progres')progres()},5000)}else{armed=false;st.n={};st.sess=null;st.day={d:today(),done:0};st.streak={n:0,last:0};save();progres()}return}
