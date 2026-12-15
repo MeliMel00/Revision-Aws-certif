@@ -1072,17 +1072,21 @@ document.body.addEventListener('change',e=>{if(e.target.id==='exam'){st.exam=e.t
 applyTheme();render();
 }
 </script>
-<div id="inst" hidden style="position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:20;background:#ffe600;color:#111;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25);font-weight:700">
+<div id="inst" style="display:none;position:fixed;left:12px;right:12px;top:calc(8px + env(safe-area-inset-top));z-index:20;background:#ffe600;color:#111;border-radius:14px;padding:12px 14px;gap:10px;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,.25);font-weight:700">
 <span style="flex:1">Installer l’appli sur ce téléphone</span>
 <button id="instgo" style="height:44px;padding:0 16px;border-radius:10px;background:#111;color:#ffe600;font-weight:700">Installer</button>
-<button id="instno" aria-label="Fermer" style="width:44px;height:44px;color:#111;font-size:22px">×</button></div>
+<button id="instno" aria-label="Ne plus afficher" style="width:44px;height:44px;color:#111;font-size:22px">×</button></div>
 <script>{
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-let ev=null;const box=document.getElementById('inst');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false;box.style.display='flex'});
-document.getElementById('instgo').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(x){}ev=null;box.style.display='none'});
-document.getElementById('instno').addEventListener('click',()=>{box.style.display='none'});
-window.addEventListener('appinstalled',()=>{box.style.display='none'});
+const box=document.getElementById('inst');let ev=null;
+const K='aws-qcm-noinstall';
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const off=()=>{try{return localStorage.getItem(K)==='1'}catch(x){return false}};
+const hide=keep=>{box.style.display='none';if(keep){try{localStorage.setItem(K,'1')}catch(x){}}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!standalone()&&!off())box.style.display='flex'});
+document.getElementById('instgo').addEventListener('click',async()=>{if(!ev){hide(true);return}ev.prompt();let r;try{r=await ev.userChoice}catch(x){}ev=null;hide(r&&r.outcome==='accepted')});
+document.getElementById('instno').addEventListener('click',()=>hide(true));
+window.addEventListener('appinstalled',()=>hide(true));
 }</script>
 </body>
 </html>
