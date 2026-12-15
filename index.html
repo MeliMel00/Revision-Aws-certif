@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Révision AWS QCM</title>
+<meta name="claude:search" content="Version quiz à 3 réponses de l’application de révision mobile pour les certifications AWS : Cloud Practitioner CLF-C02, Solutions Architect Associate SAA-C03, Amazon Bedrock, méthode Forward Deployed Engineer IA et fondamentaux du cloud. Chaque question propose 3 réponses à toucher, en sessions courtes de 5 à 20 questions, avec répétition espacée, pièges d’examen et suivi de progression. Interface sobre noir et blanc avec un accent jaune, faite pour une main dans les transports.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AWS QCM">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#eceae4);--mut:light-dark(#5c5c58,#a3a29c);--pl:light-dark(#d8d8d4,#33332f);--pl2:light-dark(#f1f1ee,#242422);--y:#ffe600;--ok:light-dark(#0a7a3d,#5fd08f);--ko:light-dark(#b3261e,#ff8a80);--okb:light-dark(#e3f3ea,#10301e);--kob:light-dark(#fbe7e5,#3a1613);--bar:calc(72px + env(safe-area-inset-bottom))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;max-width:820px;margin:auto}
+header b{font-weight:700;font-size:16px}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center}
+.ib svg{width:22px;height:22px}
+main{max-width:820px;margin:auto;padding:0 16px calc(var(--bar) + 24px)}
+main.s{max-width:560px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;margin:0 -16px;scrollbar-width:none}
+.chips button{flex:none;height:40px;padding:0 16px;border:1px solid var(--pl);border-radius:20px;font-size:15px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{background:var(--pl);border-radius:18px;padding:22px 20px;margin-top:4px}
+.big{font-size:56px;font-weight:700;line-height:1}
+.hero p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.goal{margin-top:16px}
+.goal .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.exam{margin-top:14px;font-size:15px;font-weight:500}
+h2{font-size:22px;line-height:1.2;margin:26px 0 10px;font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--pl);border-radius:12px;padding:4px;gap:4px;margin-top:18px}
+.seg button{height:44px;border-radius:9px;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.links{margin-top:18px;border-top:1px solid var(--pl)}
+.links button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--pl);text-align:start;font-size:17px;font-weight:500}
+.links span{color:var(--mut);font-size:15px;font-weight:400}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--pl);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar>div{max-width:560px;margin:auto;display:flex;gap:8px}
+.bar .btn{flex:1;height:56px;border-radius:14px;font-weight:700;font-size:17px;border:1px solid var(--pl)}
+.pri{background:var(--y)!important;color:#111!important;border-color:#111!important}
+.dark{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.fail{border-color:var(--ko)!important;color:var(--ko)}
+nav.tabs{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs button{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;color:var(--mut);border-radius:10px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]{color:var(--ink)}
+nav.tabs button[aria-current=page] svg{background:var(--y);color:#111;border-radius:8px;padding:2px;width:30px}
+.top{display:flex;align-items:center;gap:12px;height:48px}
+.seg2{flex:1;height:6px;background:var(--pl);border-radius:3px;overflow:hidden}
+.seg2 i{display:block;height:100%;background:var(--ink)}
+.top small{font-size:13px;color:var(--mut);font-weight:500}
+.meta{font-size:13px;font-weight:500;color:var(--mut);margin:14px 0 8px}
+.new{background:var(--y);color:#111;padding:1px 6px;border-radius:4px;margin-inline-start:6px}
+.card{display:block;width:100%;text-align:start;min-height:46vh;border-radius:18px;background:var(--pl2);border:1px solid var(--pl);padding:24px 20px;transition:opacity .15s}
+.card .t{font-size:26px;font-weight:700;line-height:1.2}
+.card .h{color:var(--mut);font-size:15px;margin-top:14px}
+.ans .t{font-size:15px;color:var(--mut);font-weight:500}
+.k{font-size:21px;font-weight:700;line-height:1.35;margin:8px 0 0}
+.trap{margin-top:16px;padding:12px 14px;background:var(--bg);border-left:4px solid var(--y);border-radius:6px;font-size:16px}
+.trap b,.memo b{display:block;font-size:13px;margin-bottom:2px}
+.memo{margin-top:10px;padding:12px 14px;font-size:16px;border:1px dashed var(--pl);border-radius:6px}
+.q{font-size:20px;font-weight:700;line-height:1.3;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:start;min-height:56px;padding:12px 16px;border:1px solid var(--pl);border-radius:12px;font-size:17px;display:flex;gap:10px;align-items:center}
+.opts.done button{pointer-events:none}
+.opts button.ok{background:var(--okb);border-color:var(--ok)}
+.opts button.ko{background:var(--kob);border-color:var(--ko)}
+.opts em{font-style:normal;font-size:13px;font-weight:700;margin-inline-start:auto;flex:none}
+.opts .ok em{color:var(--ok)}.opts .ko em{color:var(--ko)}
+.exp{margin-top:14px;font-size:16px}
+.punch{margin-top:12px;padding:14px 16px;background:var(--y);color:#111;font-weight:700;font-size:18px;line-height:1.35;border-radius:12px}
+.end{text-align:center;padding-top:30px}
+.end .big span{background:var(--y);color:#111;padding:0 12px;border-radius:6px}
+.miss{text-align:start;margin-top:22px;border-top:1px solid var(--pl)}
+.miss div{padding:12px 0;border-bottom:1px solid var(--pl)}
+.miss b{display:block}
+input[type=search]{width:100%;font-size:16px;height:48px;padding:0 14px;border:1px solid var(--pl);border-radius:12px;background:var(--pl2);margin:4px 0 8px}
+details{border-bottom:1px solid var(--pl)}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--mut);font-weight:400;font-size:14px}
+.n{padding:10px 0 14px;border-top:1px solid var(--pl2)}
+.n b{display:flex;justify-content:space-between;gap:8px}
+.n p{margin:2px 0 0;font-size:16px}
+.n .trap,.n .memo{font-size:15px;margin-top:8px}
+.dots{display:inline-flex;gap:3px;flex:none;align-items:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--pl)}
+.dots i.on{background:var(--ink)}
+mark{background:var(--y);color:#111}
+.pg{border-top:1px solid var(--pl);padding:14px 0}
+.pg .l{display:flex;justify-content:space-between;font-weight:700}
+.pg .l span{font-weight:400;color:var(--mut);font-size:15px}
+.pg .track{background:var(--pl);margin-top:8px}
+.pg small{display:block;color:var(--mut);font-size:14px;margin-top:6px}
+.doms{margin-top:8px;font-size:14px;color:var(--mut)}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--pl)}
+.field input,.field select{height:44px;border:1px solid var(--pl);border-radius:10px;background:var(--pl2);padding:0 10px;font-size:16px}
+.danger{height:48px;padding:0 16px;border:1px solid var(--ko)!important;color:var(--ko);border-radius:12px;font-weight:700;margin-top:16px}
+.foot{color:var(--mut);font-size:14px;margin-top:24px}
+.pi{border-top:1px solid var(--pl)}
+.pi button{display:block;width:100%;text-align:start;padding:14px 0;min-height:56px}
+.pi .p{font-weight:700;font-size:16px}
+.pi .c{font-size:13px;color:var(--mut)}
+.pi .r{margin-top:8px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Révision AWS · QCM</b><button class="ib" id="theme" aria-label="Thème"></button></header>
+<main id="app"></main>
+<div class="bar" id="bar"></div>
+<script>
+{
+const D={
+clf:{tab:'CLF-C02',name:'Cloud Practitioner · CLF-C02',info:'65 questions (50 notées + 15 non notées) · 90 min · 700/1000 · score global, pas de seuil par domaine',
+dom:[['Technologies et services cloud',34],['Sécurité et conformité',30],['Concepts du cloud',24],['Facturation, prix et support',12]],
+sec:[
+['Concepts du cloud',[
+['6 avantages du cloud','CAPEX → OPEX, économies d’échelle, ne plus deviner la capacité, rapidité et agilité, plus de datacenter à gérer, mondial en minutes.','Ne confonds pas « économies d’échelle » (AWS achète en masse) et « payer à l’usage ».','Pense « payer, grossir, deviner, vite, ménage, monde ».'],
+['Modèles de service','IaaS (EC2), PaaS (Elastic Beanstalk), SaaS (appli finale). Plus on monte, moins on gère.','RDS et Lambda sont « managés » : AWS patche l’OS, pas toi.',''],
+['Modèles de déploiement','Cloud public, on-premises (privé), hybride (ex. Direct Connect + Outposts).','',''],
+['Well-Architected : 6 piliers','Excellence opérationnelle, Sécurité, Fiabilité, Efficacité des performances, Optimisation des coûts, Durabilité.','Durabilité est le 6e pilier, ajouté en 2021.','« OSFPCD » : On Sécurise, Fiabilise, Performe, Coûte, Dure.'],
+['Cloud Adoption Framework (CAF)','6 perspectives. Côté métier : Business, People, Governance. Côté technique : Platform, Security, Operations.','',''],
+['Migration : les 7R','Retire, Retain, Rehost (lift & shift), Relocate, Replatform (lift & reshape), Repurchase (vers SaaS), Refactor.','Rehost = tel quel sur EC2. Replatform = petit changement (ex. vers RDS).',''],
+['Snow Family','Appareils physiques pour migrer hors ligne de gros volumes ou calculer en edge (Snowball Edge).','Toujours au programme, mais AWS ne les propose plus aux nouveaux clients : en vrai, DataSync (en ligne), Data Transfer Terminal, Outposts.','']]],
+['Infrastructure mondiale',[
+['Région','Zone géographique avec au moins 3 AZ isolées. On choisit selon conformité, latence, services disponibles et prix.','',''],
+['Zone de disponibilité (AZ)','Un ou plusieurs datacenters avec alimentation et réseau redondants. Multi-AZ = haute disponibilité.','',''],
+['Edge locations','Points de présence de CloudFront et Route 53, bien plus nombreux que les Régions.','',''],
+['Local Zones, Wavelength, Outposts','Local Zones : AWS près d’une ville. Wavelength : dans le réseau 5G des opérateurs. Outposts : rack AWS dans ton datacenter.','','']]],
+['Sécurité et conformité',[
+['Responsabilité partagée','AWS : sécurité DU cloud (matériel, réseau, hyperviseur, datacenters). Client : sécurité DANS le cloud (données, IAM, OS invité EC2, chiffrement, Security Groups).','Sur EC2 tu patches l’OS ; sur RDS ou Lambda, c’est AWS.','AWS = DU cloud, toi = DANS le cloud.'],
+['IAM','Utilisateurs, groupes, rôles, politiques JSON. Moindre privilège. Rôle = identité temporaire pour un service ou une fédération.','',''],
+['Compte root','Seulement pour ce qui l’exige : modifier les paramètres du compte, fermer le compte, restaurer les permissions d’un admin bloqué, supprimer une bucket policy qui bloque tout le monde. MFA, aucune clé d’accès.','Changer le plan de support n’est plus une tâche root dans la doc actuelle.',''],
+['IAM Identity Center','Ex-AWS SSO : connexion unique à plusieurs comptes d’une Organization.','',''],
+['Organizations et SCP','Multi-comptes, facturation consolidée, Service Control Policies qui plafonnent les droits des comptes membres.','Une SCP ne donne aucun droit, elle limite. Elle ne s’applique jamais au compte de gestion.',''],
+['Shield','Anti-DDoS. Standard gratuit (couches 3/4). Advanced payant (~3 000 $/mois) : équipe SRT 24/7, protection des coûts de scaling, couches 3/4/7.','L’équipe s’appelle SRT (ex-DRT).',''],
+['WAF','Pare-feu couche 7 devant CloudFront, ALB, API Gateway : injection SQL, XSS, limites de débit.','WAF ≠ Shield : WAF filtre les requêtes, Shield absorbe le DDoS.',''],
+['GuardDuty','Détection de menaces par ML sur CloudTrail, VPC Flow Logs, DNS.','',''],
+['Inspector','Scan de vulnérabilités des EC2, images ECR et Lambda.','GuardDuty = menaces en cours ; Inspector = failles connues.','Inspector inspecte le code ; GuardDuty garde la porte.'],
+['Macie','Trouve les données sensibles (PII) dans S3.','','Macie = mes infos perso dans S3.'],
+['Security Hub','Vue centrale des alertes et contrôles de conformité.','',''],
+['KMS et CloudHSM','KMS : clés gérées, intégré partout. CloudHSM : HSM dédié mono-client, tu gères les clés seul (FIPS 140-3 niveau 3 sur les HSM récents).','',''],
+['Artifact','Téléchargement des rapports de conformité AWS (SOC, ISO, PCI) et des accords.','',''],
+['CloudTrail vs Config','CloudTrail : qui a fait quel appel API. Config : historique de configuration des ressources et règles de conformité.','','Trail = trace des actions ; Config = photo des réglages.']]],
+['Services clés',[
+['EC2','Serveurs virtuels, tu gères l’OS. Facturation à la seconde (Linux).','',''],
+['Lambda','Calcul serverless événementiel, facturé à la requête et à la durée. Examen : 15 min max.','Depuis nov. 2026, certaines fonctions montent à 30 min, mais l’examen attend 15 min.',''],
+['ECS, EKS, Fargate','ECS : orchestrateur AWS. EKS : Kubernetes. Fargate : conteneurs sans serveurs à gérer.','',''],
+['Elastic Beanstalk','PaaS : tu déposes le code, AWS gère capacité, load balancing, scaling.','',''],
+['S3','Stockage objet, 11 neuf de durabilité. Classes : Standard, Intelligent-Tiering, Standard-IA, One Zone-IA, Express One Zone, Glacier Instant / Flexible / Deep Archive.','',''],
+['EBS, EFS, FSx','EBS : disque bloc d’une EC2, dans une AZ. EFS : NFS partagé Linux multi-AZ. FSx : Windows, Lustre (HPC), NetApp, OpenZFS.','EBS est lié à une AZ.',''],
+['RDS et Aurora','SQL managé. Aurora : compatible MySQL/PostgreSQL, stockage réparti sur 3 AZ.','',''],
+['DynamoDB','NoSQL clé-valeur serverless, latence en millisecondes.','',''],
+['Redshift et Athena','Redshift : entrepôt de données. Athena : SQL serverless directement sur S3.','',''],
+['ElastiCache et MemoryDB','ElastiCache : cache Valkey, Redis OSS ou Memcached. MemoryDB : base en mémoire durable, Multi-AZ.','',''],
+['CloudFront et Route 53','CDN mondial / DNS managé avec routage (latence, géolocalisation, failover).','',''],
+['VPC','Réseau privé : sous-réseaux publics/privés, Internet Gateway, NAT Gateway, Security Groups (stateful), NACL (stateless).','','Le SG se souvient (stateful), la NACL est amnésique.'],
+['Direct Connect vs VPN','Direct Connect : lien privé dédié. Site-to-Site VPN : tunnel chiffré via internet, rapide à monter.','',''],
+['SQS, SNS, EventBridge','SQS : file d’attente (découplage). SNS : pub/sub, notifications. EventBridge : bus d’événements et planification.','',''],
+['CloudWatch','Métriques, logs, alarmes, tableaux de bord.','',''],
+['CloudFormation et CDK','Infrastructure as Code : YAML/JSON ou code (CDK).','',''],
+['Trusted Advisor','Recommandations en 6 catégories : coûts, performance, sécurité, tolérance aux pannes, quotas, excellence opérationnelle. Contrôles complets avec Business Support+ et au-dessus.','',''],
+['AWS Health Dashboard','Événements AWS qui touchent TES ressources (maintenances, pannes).','',''],
+['Compute Optimizer','Recommande la bonne taille pour EC2, ASG, EBS, Lambda, ECS à partir de l’usage réel.','',''],
+['AWS Marketplace','Catalogue de logiciels tiers (AMI, SaaS) facturés sur la facture AWS.','',''],
+['Ressources d’aide','re:Post (Q&R), Knowledge Center, Prescriptive Guidance, Professional Services, Partner Network, IQ (experts freelance), Well-Architected Tool (gratuit).','','']]],
+['IA et ML (au programme CLF)',[
+['Services IA prêts','Rekognition (image/vidéo), Comprehend (NLP, sentiment), Polly (texte → voix), Transcribe (voix → texte), Translate, Textract (OCR de formulaires), Lex (chatbot).','Polly parle, Transcribe écrit.','Polly le perroquet parle.'],
+['SageMaker AI','Plateforme pour construire, entraîner et déployer ses propres modèles ML.','',''],
+['Bedrock et Amazon Q','Bedrock : modèles de fondation par API (Claude, Llama, Nova…). Amazon Q : assistant d’IA générative pour l’entreprise.','','']]],
+['Facturation et support',[
+['Modèles de prix EC2','On-Demand (flexible), Savings Plans (Compute jusqu’à 66 %, EC2 Instance jusqu’à 72 %), Reserved Instances (jusqu’à 72 %), Spot (jusqu’à 90 %, interruptible), Dedicated Hosts (licences, conformité).','Spot = 2 min de préavis avant reprise.',''],
+['Outils de coûts','Pricing Calculator (estimer avant), Cost Explorer (analyser), Budgets (alertes), Cost and Usage Report (détail), Cost Anomaly Detection.','Estimer avant = Calculator ; analyser après = Explorer.',''],
+['Plans de support','Actuels : Basic (gratuit), Business Support+ (24/7), Enterprise (TAM désigné, < 15 min), Unified Operations (< 5 min). Anciens noms possibles à l’examen : Developer, Business, Enterprise On-Ramp.','Developer, Business et Enterprise On-Ramp disparaissent le 01/01/2027 mais peuvent encore être cités.',''],
+['Facturation consolidée','Via Organizations : une seule facture, remises volume partagées.','',''],
+['Free Tier','Comptes créés depuis juillet 2025 : jusqu’à 200 $ de crédits, plan gratuit de 6 mois, plus de 30 services toujours gratuits.','L’ancien « 12 mois gratuits » peut encore apparaître en question.',''],
+['Ce qui est gratuit','Transfert entrant, IAM, VPC, CloudFormation (tu payes les ressources créées).','NAT Gateway, Interface endpoints et IPv4 publiques sont payants.','']]]
+],
+quiz:[
+['Selon le modèle de responsabilité partagée, qui patche l’OS d’une instance EC2 ?',['AWS','Le client','Les deux à parts égales','Le fournisseur de l’AMI'],1,'Sur EC2 (IaaS), le client gère l’OS invité.'],
+['Quel service permet de télécharger les rapports SOC et ISO d’AWS ?',['AWS Config','AWS Artifact','Security Hub','Trusted Advisor'],1,'Artifact est le portail des rapports de conformité.'],
+['Calcul tolérant aux interruptions, au coût le plus bas ?',['On-Demand','Reserved Instances','Spot Instances','Dedicated Hosts'],2,'Spot : jusqu’à 90 % de remise, reprise possible avec 2 min de préavis.'],
+['Quel service détecte des comportements malveillants à partir de CloudTrail et des VPC Flow Logs ?',['Inspector','GuardDuty','Macie','Shield'],1,'GuardDuty détecte les menaces. Inspector scanne les vulnérabilités.'],
+['Quel plan de support est le moins cher à inclure un TAM ?',['Business Support+','Basic','Developer','Enterprise Support'],3,'Dans les plans actuels, Enterprise inclut un TAM désigné.'],
+['Quel pilier Well-Architected a été ajouté en 2021 ?',['Fiabilité','Durabilité','Sécurité','Coûts'],1,'Durabilité est le 6e pilier.'],
+['Estimer le coût d’une architecture AVANT de la déployer ?',['Cost Explorer','AWS Budgets','Pricing Calculator','Cost and Usage Report'],2,'Calculator estime, Explorer analyse le passé.'],
+['Quel service trouve des données personnelles dans S3 ?',['Macie','GuardDuty','KMS','Detective'],0,'Macie utilise le ML pour trouver les PII dans S3.'],
+['Déplacer une appli telle quelle sur EC2, c’est…',['Refactor','Replatform','Rehost','Repurchase'],2,'Rehost = lift and shift.'],
+['Quel composant réseau est stateless ?',['Security Group','Network ACL','NAT Gateway','Internet Gateway'],1,'Les NACL sont stateless : règles d’entrée ET de sortie.'],
+['Requêter en SQL des fichiers dans S3 sans serveur ?',['Redshift','Athena','EMR','Glue'],1,'Athena est facturé aux données scannées.'],
+['Quelle action exige le compte root ?',['Créer un utilisateur IAM','Fermer le compte AWS','Lancer une EC2','Créer un bucket'],1,'Fermer le compte ou modifier ses paramètres est réservé au root.'],
+['Lien réseau privé, dédié, à débit constant vers AWS ?',['Site-to-Site VPN','Direct Connect','CloudFront','Transit Gateway'],1,'Direct Connect est une connexion physique dédiée.'],
+['Quel service suit la conformité des configurations dans le temps ?',['CloudTrail','AWS Config','CloudWatch','Systems Manager'],1,'Config enregistre les configurations et applique des règles.'],
+['Quelle protection DDoS est incluse gratuitement ?',['Shield Standard','Shield Advanced','WAF','Firewall Manager'],0,'Shield Standard protège tous les clients sans surcoût.'],
+['Quel service convertit du texte en voix naturelle ?',['Transcribe','Polly','Comprehend','Translate'],1,'Polly = texte vers parole ; Transcribe = parole vers texte.'],
+['Extraire les champs de formulaires scannés ?',['Rekognition','Textract','Comprehend','Kendra'],1,'Textract fait l’OCR et extrait tableaux et champs.'],
+['Voir les maintenances AWS planifiées qui touchent tes instances ?',['CloudWatch','AWS Health Dashboard','Trusted Advisor','CloudTrail'],1,'Health Dashboard montre les événements propres à ton compte.'],
+['Redimensionner des EC2 surdimensionnées à partir de l’usage réel ?',['Pricing Calculator','Compute Optimizer','AWS Budgets','Cost and Usage Report'],1,'Compute Optimizer analyse les métriques et propose la bonne taille.'],
+['Acheter un logiciel tiers en SaaS facturé sur la facture AWS ?',['AWS Artifact','AWS Marketplace','Service Catalog','IAM Identity Center'],1,'Marketplace est le catalogue de logiciels tiers.']
+]},
+saa:{tab:'SAA-C03',name:'Solutions Architect Associate · SAA-C03',info:'65 questions (50 notées + 15 non notées) · 130 min · 720/1000 · toujours en vigueur au 15/12/2026',
+dom:[['Architectures sécurisées',30],['Architectures résilientes',26],['Architectures performantes',24],['Architectures optimisées en coûts',20]],
+sec:[
+['Sécurité',[
+['Évaluation des politiques IAM','Deny explicite > Allow explicite > Deny implicite. Une SCP plafonne même un admin.','Une SCP ne s’applique pas au compte de gestion.','Le « non » gagne toujours.'],
+['Rôles cross-account','sts:AssumeRole + trust policy. Préférer les rôles aux clés partagées.','',''],
+['Bucket policy vs ACL','Préférer les bucket policies. Block Public Access par défaut. Object Ownership « bucket owner enforced ».','',''],
+['Chiffrement S3','SSE-S3 (défaut), SSE-KMS (audit CloudTrail, contrôle des clés), DSSE-KMS, SSE-C (clé fournie par le client), chiffrement côté client.','Besoin d’auditer l’usage des clés → SSE-KMS.',''],
+['KMS avancé','Key policy obligatoire. Clés multi-région. Rotation auto annuelle des clés client. Chiffrer un snapshot existant = copie chiffrée.','Pas de chiffrement « à chaud » d’une RDS existante : snapshot → copie chiffrée → restauration.',''],
+['Secrets Manager vs Parameter Store','Secrets Manager : rotation automatique (RDS natif), payant. Parameter Store : config et secrets simples, tier standard gratuit.','« Rotation » dans la question → Secrets Manager.',''],
+['VPC endpoints','Gateway endpoint : S3 et DynamoDB, gratuit, via table de routage. Interface endpoint (PrivateLink) : ENI privée, payant, la plupart des services.','',''],
+['S3 Object Lock','WORM. Governance : contournable avec une permission. Compliance : personne, même root. Legal Hold sans date. Exige le versioning.','« Même root ne peut pas supprimer » → Compliance.',''],
+['URL présignée S3','Accès temporaire à un objet (GET/PUT) avec les droits du signataire, sans bucket public.','',''],
+['CloudFront OAC','Origin Access Control : seul CloudFront lit le bucket S3 (remplace OAI). Signed URLs/cookies pour contenu privé.','',''],
+['Cognito','User Pools = authentification (JWT). Identity Pools = credentials AWS temporaires.','','User = qui tu es ; Identity = ce que tu peux toucher dans AWS.'],
+['ACM','Certificats TLS gratuits pour ALB, CloudFront, API Gateway.','Pour CloudFront, le certificat doit être en us-east-1.',''],
+['Control Tower et Firewall Manager','Control Tower : landing zone multi-comptes avec garde-fous. Firewall Manager : WAF, Shield, SG, Network Firewall centralisés.','',''],
+['Network Firewall','Pare-feu managé stateful au niveau VPC (filtrage de domaines, IPS), souvent dans un VPC d’inspection derrière Transit Gateway.','','']]],
+['Résilience',[
+['RDS Multi-AZ vs Read Replica','Multi-AZ : standby synchrone pour le failover (HA). Read Replica : asynchrone, pour scaler la lecture, peut être cross-region.','Une Read Replica n’est pas une solution de HA par défaut.','Multi-AZ = Assurance ; Read Replica = Renfort de lecture.'],
+['RDS Proxy','Pool de connexions pour RDS/Aurora : évite de saturer la base avec Lambda, failover plus rapide.','« Trop de connexions depuis Lambda » → RDS Proxy.',''],
+['Aurora','6 copies sur 3 AZ, jusqu’à 15 replicas, failover < 30 s. Global Database : RPO ~1 s, RTO < 1 min. Serverless v2 pour charge variable.','',''],
+['DynamoDB','Global Tables (multi-région actif-actif), PITR, DAX (cache microseconde), Streams.','',''],
+['Stratégies DR','Backup & Restore → Pilot Light → Warm Standby → Multi-site actif/actif (du moins cher au plus rapide).','Pilot Light = seul le cœur (BD) tourne ; Warm Standby = tout tourne en plus petit.','Froid → veilleuse → tiède → chaud.'],
+['RPO et RTO','RPO : combien de données on peut perdre. RTO : combien de temps pour revenir.','','RPO = Perte ; RTO = Temps.'],
+['Auto Scaling','Target tracking (ex. CPU 50 %), step, scheduled, predictive. Health checks ELB pour remplacer les instances malades.','',''],
+['Load balancers','ALB : couche 7, chemins/hôtes, Lambda en cible. NLB : couche 4, IP statique, très faible latence. GWLB : appliances tierces.','« IP statique » ou « UDP » → NLB.',''],
+['Découplage SQS','Amortir les pics. Visibility timeout, DLQ, FIFO pour l’ordre et l’unicité. SNS + SQS = fan-out.','Ordre + pas de doublon → FIFO.',''],
+['Route 53 routing','Simple, Weighted, Latency, Failover (health checks), Geolocation, Geoproximity, Multivalue, IP-based.','Geolocation = selon le pays de l’utilisateur ; Latency = la région la plus rapide.',''],
+['AWS Backup','Sauvegardes centralisées multi-services, cross-region et cross-account, Vault Lock (WORM).','',''],
+['Réplication S3','CRR (autre région : DR, latence, conformité), SRR (même région : agrégation de logs). Versioning obligatoire. RTC = 99,99 % en 15 min.','',''],
+['EBS snapshots','Incrémentaux, dans S3, copiables cross-region. DLM ou AWS Backup pour automatiser. Fast Snapshot Restore. Archive tier -75 %.','','']]],
+['Performance',[
+['Types d’instances','M général, C calcul, R/X mémoire, I/D stockage, P/G/Inf/Trn accélérateurs. Graviton = meilleur prix/perf.','','C = Calcul, R = RAM, I = IOPS.'],
+['Placement groups','Cluster (faible latence, une AZ, HPC), Spread (max 7 par AZ, isolation), Partition (Hadoop, Kafka).','',''],
+['EBS','gp3 : base 3 000 IOPS et 125 Mo/s, IOPS indépendantes de la taille. io2 Block Express : jusqu’à 256 000 IOPS, Multi-Attach. st1/sc1 : HDD séquentiel.','Besoin d’IOPS sans grossir le disque → gp3.',''],
+['Instance store','Très rapide mais éphémère : perdu à l’arrêt.','',''],
+['Caching','CloudFront (edge), ElastiCache (sessions, requêtes BD), DAX (DynamoDB), cache API Gateway. Lazy loading vs write-through + TTL.','',''],
+['Performance S3','3 500 PUT et 5 500 GET/s par préfixe, multipart > 100 Mo, Transfer Acceleration, byte-range fetches.','',''],
+['Global Accelerator vs CloudFront','Global Accelerator : 2 IP anycast, TCP/UDP, failover rapide, pas de cache. CloudFront : cache HTTP.','',''],
+['Kinesis Data Streams vs SQS','KDS : plusieurs consommateurs relisent le flux, ordre par shard, rétention 24 h à 365 j. SQS : message consommé puis supprimé, pas de replay.','« Replay » ou « plusieurs consommateurs » → Kinesis.',''],
+['Streaming','Kinesis Data Streams (temps réel), Amazon Data Firehose (livraison vers S3/Redshift/OpenSearch), MSK (Kafka).','Kinesis Firehose s’appelle Amazon Data Firehose depuis 2024.',''],
+['Analytics','Glue (ETL, catalogue), Athena, EMR (Spark), Redshift (+ Spectrum sur S3), OpenSearch, QuickSight, Lake Formation.','','']]],
+['Coûts',[
+['Classes S3 et lifecycle','Standard → Standard-IA → Glacier Instant → Glacier Flexible → Deep Archive. Intelligent-Tiering si accès imprévisible.','Durées minimales : IA 30 j, Glacier Instant/Flexible 90 j, Deep Archive 180 j. Deep Archive : 12 h (48 h bulk).',''],
+['Savings Plans','Compute SP : EC2, Fargate, Lambda, flexible. EC2 Instance SP : famille fixée, remise plus forte. Database SP (déc. 2025) : RDS, Aurora, DynamoDB…','',''],
+['Spot','ASG mixte On-Demand + Spot pour batch, CI, conteneurs stateless.','',''],
+['NAT Gateway','Payante à l’heure et au Go. Gateway endpoints S3/DynamoDB pour éviter ce trafic.','',''],
+['Transfert de données','Entrant gratuit. Entre AZ payant. Sortie internet payante (CloudFront moins cher).','',''],
+['Serverless','Lambda, Fargate, DynamoDB on-demand, Aurora Serverless : payer à l’usage pour charge irrégulière.','',''],
+['Storage Gateway','File (NFS/SMB → S3), Volume (iSCSI), Tape (VTL → Glacier) : hybride.','',''],
+['DataSync et Transfer Family','DataSync : migration/sync en ligne vers S3/EFS/FSx. Transfer Family : SFTP/FTPS managé vers S3.','','']]],
+['Réseau et migration',[
+['Peering vs Transit Gateway','Peering : 1-1, non transitif, CIDR sans chevauchement. Transit Gateway : hub régional transitif pour des centaines de VPC + VPN/DX.','',''],
+['Direct Connect résilient','DX n’est pas chiffré : ajouter VPN ou MACsec. Secours = Site-to-Site VPN ou 2e DX. Direct Connect Gateway = plusieurs régions/VPC.','',''],
+['DMS + SCT','DMS : migration de base avec CDC (coupure minimale). SCT : conversion de schéma hétérogène (Oracle → Aurora PostgreSQL).','Même moteur → DMS seul ; moteurs différents → SCT + DMS.','']]],
+['Serverless (ton terrain)',[
+['Lambda','Examen : 15 min, 10 Go RAM, /tmp 10 Go. Concurrence réservée (plafond) / provisionnée (pas de cold start). SnapStart : Java, Python, .NET.','Traitement > 15 min dans une question → Fargate, AWS Batch ou Step Functions.',''],
+['Step Functions','Standard : jusqu’à 1 an, exactly-once, audit. Express : 5 min, haut débit, moins cher (at-least-once en asynchrone).','',''],
+['API Gateway','REST (cache, clés API, complet), HTTP (moins cher, simple), WebSocket. Throttling 10 000 req/s par défaut.','',''],
+['EventBridge','Règles, Scheduler, Pipes, archive et replay, bus cross-account.','',''],
+['SQS + Lambda','Event source mapping, batch, partial batch response, DLQ. Visibility timeout ≥ 6 × timeout Lambda.','','']]]
+],
+quiz:[
+['Survivre à la perte d’une AZ avec failover automatique de la base MySQL, au plus simple ?',['Read Replica dans une autre AZ','RDS Multi-AZ','Snapshots horaires','DynamoDB Global Tables'],1,'Multi-AZ = standby synchrone et failover automatique.'],
+['Instances en subnet privé qui lisent S3 sans internet et sans frais NAT ?',['NAT Gateway','Interface endpoint','Gateway endpoint S3','Internet Gateway'],2,'Le Gateway endpoint S3 est gratuit et passe par la table de routage.'],
+['Pics de commandes imprévisibles qui saturent le backend. Comment découpler ?',['Plus grosses instances','SQS entre front et workers','CloudFront','Route 53 weighted'],1,'SQS absorbe les pics ; les workers consomment à leur rythme.'],
+['Ordre strict et aucun doublon dans les messages ?',['SQS Standard','SQS FIFO','SNS Standard','Amazon Data Firehose'],1,'FIFO garantit l’ordre par groupe et la déduplication.'],
+['DR : RTO de quelques minutes, coût modéré, une copie réduite qui tourne en permanence.',['Backup & Restore','Pilot Light','Warm Standby','Multi-site'],2,'Warm Standby : environnement complet mais réduit.'],
+['IP statiques et latence ultra faible en TCP ?',['ALB','NLB','CloudFront','API Gateway'],1,'NLB : couche 4, IP statique par AZ.'],
+['Données rarement lues mais disponibles en millisecondes, au plus bas coût ?',['S3 Standard','S3 Glacier Instant Retrieval','S3 Glacier Deep Archive','EBS sc1'],1,'Glacier Instant : accès en ms, prix d’archive.'],
+['Rotation automatique du mot de passe RDS ?',['Parameter Store SecureString','Secrets Manager','KMS','IAM'],1,'Secrets Manager gère la rotation native pour RDS.'],
+['Table DynamoDB lue très souvent, réponse en microsecondes ?',['ElastiCache','DAX','Read Replica','Global Tables'],1,'DAX est le cache intégré à DynamoDB.'],
+['Workflow serverless à très haut débit, < 5 min, idempotent ?',['Step Functions Standard','Step Functions Express','SWF','Lambda seule'],1,'Express est fait pour le haut débit et les durées courtes.'],
+['Des mobiles uploadent directement dans S3 avec des credentials temporaires ?',['Clés IAM dans l’appli','Cognito Identity Pool','Cognito User Pool seul','Bucket public'],1,'Identity Pool échange un token contre des credentials AWS temporaires.'],
+['Accès imprévisible à des objets S3, sans gérer de règles lifecycle ?',['S3 Standard-IA','S3 Intelligent-Tiering','S3 One Zone-IA','Glacier Flexible'],1,'Intelligent-Tiering déplace les objets selon l’accès.'],
+['Fichiers NFS partagés entre EC2 Linux dans plusieurs AZ ?',['EBS Multi-Attach','EFS','Instance Store','S3'],1,'EFS est un NFS régional multi-AZ.'],
+['HPC avec la latence réseau la plus faible entre nœuds ?',['Spread placement group','Cluster placement group','Partition placement group','Plusieurs AZ'],1,'Cluster : instances proches dans une AZ.'],
+['Ingérer des logs en continu vers S3 sans gérer de capacité ?',['Kinesis Data Streams','Amazon Data Firehose','SQS','Glue'],1,'Firehose est entièrement managé.'],
+['Base répliquée cross-region avec RPO ~1 s ?',['RDS Read Replica','Aurora Global Database','RDS Multi-AZ','AWS Backup'],1,'Aurora Global Database : ~1 s, bascule < 1 min.'],
+['Interdire une région à tous les comptes d’une Organization ?',['Politique IAM par utilisateur','SCP','Permission boundary','AWS Config'],1,'La SCP s’applique aux comptes membres, root compris, jamais au compte de gestion.'],
+['Fichiers immuables 7 ans, même pour root ?',['S3 Versioning','Object Lock mode Compliance','Object Lock mode Governance','Bucket policy Deny Delete'],1,'Compliance empêche toute suppression avant la fin de rétention.'],
+['Site statique S3 servi uniquement via CloudFront, bucket non public ?',['Bucket public + WAF','CloudFront avec OAC','URL présignées','Gateway endpoint S3'],1,'OAC autorise seulement CloudFront à lire le bucket.'],
+['Des centaines de Lambda saturent les connexions d’Aurora MySQL ?',['Plus grosse instance','RDS Proxy','Read Replica','DAX'],1,'RDS Proxy mutualise les connexions.'],
+['40 VPC et 2 sites on-premises doivent tous communiquer simplement ?',['Peering en maillage','Transit Gateway','Interface endpoints','NAT Gateway'],1,'Transit Gateway est un hub transitif.'],
+['Direct Connect chiffré avec un secours peu cher ?',['Deuxième Direct Connect','Site-to-Site VPN','CloudFront','Global Accelerator'],1,'Le VPN chiffre et sert de secours économique.'],
+['Plusieurs applis relisent le même flux de clics en temps réel, avec replay ?',['SQS Standard','Kinesis Data Streams','SNS','Amazon Data Firehose'],1,'KDS conserve les données, plusieurs consommateurs, replay.'],
+['Oracle on-premises vers Aurora PostgreSQL avec coupure minimale ?',['DataSync','SCT puis DMS avec CDC','Snowball Edge','Backup & Restore'],1,'SCT convertit le schéma, DMS réplique en continu.'],
+['Volume gp2 de 500 Go qui a besoin de 12 000 IOPS au meilleur coût ?',['io2 Block Express','gp3 avec 12 000 IOPS','st1','gp2 de 4 To'],1,'gp3 découple IOPS et taille.'],
+['Chiffrer une base RDS existante non chiffrée ?',['Option dans la console','Snapshot, copie chiffrée KMS, restauration','SSE-S3','CloudHSM sur l’instance'],1,'Le chiffrement RDS se choisit à la création : on passe par une copie chiffrée.']
+]},
+bedrock:{tab:'Bedrock',name:'Bedrock et IA générative',info:'Base de l’AI Practitioner (AIF-C01 : 65 questions, 90 min, 700/1000) · vérifié au 15/12/2026',
+dom:[['Applications des modèles de fondation',28],['Bases de l’IA générative',24],['Bases de l’IA et du ML',20],['IA responsable',14],['Sécurité et gouvernance',14]],
+sec:[
+['Amazon Bedrock',[
+['Bedrock','Modèles de fondation d’une vingtaine de fournisseurs (Claude, Nova, Llama, Mistral, DeepSeek, Qwen, OpenAI gpt-oss…) via une API, sans infra à gérer.','Retiens les familles et les mécanismes, pas les numéros de version.',''],
+['APIs Bedrock','Converse / ConverseStream : format unifié, tool use, multi-tour (par défaut). InvokeModel : format natif (embeddings, images). Aussi Responses / Chat Completions compatibles OpenAI.','',''],
+['Service tiers','Standard (défaut), Priority (+75 %, plus rapide), Flex (-50 %, peut attendre), Reserved (capacité réservée 1 ou 3 mois).','',''],
+['Batch et Provisioned Throughput','Batch : -50 %, asynchrone, fichiers S3. Provisioned Throughput : model units à l’heure.','',''],
+['Cross-region inference','Inference profile Geo ou Global : répartit entre régions pour plus de débit. Ce n’est pas un mode de prix.','Vérifier la résidence des données.',''],
+['Prompt caching','Met en cache un long préfixe (cachePoint). Durée 5 min, 1 h en option. Lecture bien moins chère, écriture parfois plus chère. Minimum de tokens.','',''],
+['Knowledge Bases','RAG managé : ingestion, découpage, embeddings, vector store (OpenSearch, Aurora pgvector, S3 Vectors, Neptune Analytics pour GraphRAG, Pinecone…). APIs Retrieve et RetrieveAndGenerate.','S3 Vectors = le moins cher pour gros volumes, peu de requêtes.',''],
+['AgentCore','Briques pour mettre des agents en prod, tout framework : Runtime, Memory, Gateway (API/Lambda → outils MCP), Identity, Code Interpreter, Browser, Observability, Evaluations, Policy.','',''],
+['Bedrock Agents (Classic)','Agent config-based (action groups Lambda + OpenAPI, Knowledge Bases).','En maintenance depuis le 30/07/2026, fermé aux nouveaux comptes : nouveau projet → AgentCore.',''],
+['Guardrails','Filtres de contenu et d’attaques, sujets interdits, masquage PII, contextual grounding, Automated Reasoning checks. Sur tout modèle via ApplyGuardrail.','',''],
+['Automated Reasoning checks','Une politique métier est convertie en logique formelle ; chaque réponse est jugée Valid, Invalid ou Satisfiable.','',''],
+['Model evaluation','Automatique (métriques), humaine, ou LLM-as-a-judge. Pour les agents : AgentCore Evaluations.','','']]],
+['Personnaliser un modèle',[
+['Fine-tuning vs continued pre-training','Fine-tuning : données étiquetées (prompt/réponse). Continued pre-training : texte brut du domaine.','',''],
+['Servir un modèle custom','En on-demand via une custom model deployment (Nova, Llama 3.3…), facturé au token, ou en Provisioned Throughput.','« Modèle custom = PT obligatoire » n’est plus vrai.',''],
+['Distillation','Un gros modèle professeur entraîne un petit élève : moins cher, plus rapide, qualité proche sur une tâche.','',''],
+['Reinforcement fine-tuning','Entraînement par récompenses : correcteur en Lambda (RLVR) ou modèle juge (RLAIF). Pas besoin de dataset étiqueté.','',''],
+['RAG ou fine-tuning ?','Connaissances qui changent → RAG. Style, format ou comportement → fine-tuning.','','RAG = ce qu’il sait ; fine-tuning = comment il parle.']]],
+['Concepts IA',[
+['Token','Unité de texte facturée : ~4 caractères en anglais, un peu plus de tokens en français.','',''],
+['Température et top-p','Température basse = déterministe ; haute = créatif. Top-p limite l’échantillonnage aux tokens probables.','',''],
+['Fenêtre de contexte','Nombre max de tokens (prompt + réponse) par appel.','',''],
+['Embeddings','Vecteurs qui représentent le sens ; similarité cosinus. Ex. Titan Text Embeddings V2, Nova Multimodal Embeddings, Cohere Embed v4.','',''],
+['RAG','Récupérer des passages pertinents et les injecter dans le prompt. Plus frais et moins cher que le fine-tuning pour des connaissances.','',''],
+['Chunking','Découpage fixe, hiérarchique ou sémantique. Trop petit = perte de contexte ; trop grand = bruit.','',''],
+['Reranking','Après la recherche vectorielle, un modèle réordonne les passages : meilleure précision.','',''],
+['Recherche hybride','Mots-clés (BM25) + vecteurs : utile pour codes, références, noms propres.','',''],
+['Tool use','Le modèle renvoie un appel d’outil en JSON ; ton code l’exécute et renvoie le résultat.','',''],
+['MCP','Model Context Protocol : standard ouvert pour exposer outils et données à un LLM via un serveur.','',''],
+['Hallucination','Réponse plausible mais fausse. Parades : RAG, citations, grounding, température basse, évaluation.','',''],
+['Prompt injection','Instructions cachées dans des données externes. Parades : séparer données et instructions, Guardrails, moindre privilège des outils.','','']]],
+['Autres services IA AWS',[
+['SageMaker AI','Plateforme ML : entraîner, déployer, JumpStart, Pipelines, Clarify (biais), Model Monitor.','',''],
+['Amazon Q et Kiro','Q Business : assistant sur les données d’entreprise. Q Developer : plus de nouveaux abonnements, fin des plugins IDE le 30/04/2027, remplacé par Kiro.','',''],
+['Services IA prêts','Comprehend, Textract, Rekognition, Transcribe, Polly, Translate, Lex, Kendra, Personalize.','','']]]
+],
+quiz:[
+['Quelle API Bedrock offre un format unifié entre modèles avec tool use ?',['InvokeModel','Converse','Retrieve','CreateModelCustomizationJob'],1,'Converse normalise messages, outils et streaming.'],
+['Assistant qui répond à partir de PDF internes mis à jour chaque semaine ?',['Fine-tuning hebdomadaire','RAG avec Knowledge Bases','Température plus haute','Continued pre-training'],1,'RAG : données fraîches sans réentraîner.'],
+['Masquer les numéros de téléphone dans les réponses du modèle ?',['Guardrails (filtre PII)','KMS','Macie','IAM'],0,'Guardrails bloque ou masque les PII.'],
+['Traiter 1 million de documents sans temps réel, au moindre coût ?',['On-demand Standard','Batch inference','Provisioned Throughput','Agents'],1,'Batch est asynchrone et ~50 % moins cher.'],
+['Un Nova fine-tuné, trafic faible et irrégulier, au moindre coût ?',['Provisioned Throughput','Custom model deployment (on-demand)','Export vers Lambda','Batch uniquement'],1,'Les modèles customisés éligibles se servent en on-demand, au token.'],
+['Réduire les hallucinations sur des faits du client ?',['Température à 1','RAG + contextual grounding','Plus de max tokens','Prompt plus court'],1,'Ancrer la réponse dans des sources récupérées.'],
+['Nouveau projet d’agent en 2026, quel service ?',['Bedrock Agents Classic','Bedrock AgentCore','Amazon Lex','Amazon Kendra'],1,'Agents Classic est en maintenance et fermé aux nouveaux comptes.'],
+['Exposer une API REST interne et des Lambda comme outils MCP ?',['AgentCore Memory','AgentCore Gateway','AgentCore Browser','Knowledge Bases'],1,'Gateway transforme API et Lambda en outils MCP.'],
+['Vérifier qu’une réponse respecte une politique de prêt, de façon prouvable ?',['Contextual grounding','Automated Reasoning checks','Filtre PII','Température à 0'],1,'La politique devient de la logique formelle.'],
+['Vector store le moins cher, gros volumes, peu de requêtes ?',['OpenSearch Serverless','Amazon S3 Vectors','ElastiCache','DynamoDB'],1,'S3 Vectors stocke des vecteurs à très bas coût.'],
+['Requêtes non urgentes à -50 %, sans fichiers batch ?',['Priority','Flex','Reserved','Provisioned Throughput'],1,'Flex est servi après Standard en cas de charge.'],
+['Améliorer un modèle sur un format vérifiable par du code, sans dataset étiqueté ?',['Continued pre-training','Reinforcement fine-tuning (RLVR)','RAG','Prompt caching'],1,'Une Lambda note les réponses ; le modèle apprend à maximiser la note.'],
+['Le RAG trouve les bons documents mais les classe mal. Premier levier ?',['Température plus haute','Ajouter un reranker','Fine-tuner','Doubler max_tokens'],1,'Le reranker réordonne les passages.'],
+['Aussi bon que le grand modèle sur une tâche, 5 fois moins cher ?',['Distillation','Continued pre-training','Guardrails','Batch'],0,'La distillation transfère vers un petit modèle.'],
+['Que stocke un vector store dans un RAG ?',['Les prompts','Les embeddings des chunks','Les logs','Les poids du modèle'],1,'Les vecteurs servent à la recherche par similarité.'],
+['Réduire le coût d’un long prompt système répété ?',['Prompt caching','Top-p plus haut','Guardrails','Température 0'],0,'Le cache évite de repayer plein tarif le même préfixe.'],
+['Quel service extrait les champs d’un formulaire scanné ?',['Comprehend','Textract','Rekognition','Kendra'],1,'Textract fait l’OCR structuré.']
+]},
+fde:{tab:'FDE IA',name:'Méthode FDE IA',info:'Le métier + l’examen visé ensuite : Generative AI Developer Pro (AIP-C01 : 75 questions, 180 min, 750/1000)',
+dom:[['Intégration modèles et données',31],['Implémentation',26],['Sécurité et gouvernance',20],['Efficacité opérationnelle',12],['Tests et dépannage',11]],
+sec:[
+['Le métier',[
+['Rôle du FDE','Ingénieur embarqué chez le client : comprend le métier, prototype vite, met en prod, remonte les besoins au produit.','',''],
+['Découverte','Partir du problème métier et d’une métrique de succès chiffrée, pas de la techno. Identifier données, contraintes, utilisateurs.','Commencer par choisir un modèle = mauvais réflexe.','Problème → métrique → données → techno.'],
+['POC → prod','Jeu d’éval dès le jour 1, baseline simple, itérations mesurées, puis observabilité, coûts, sécurité, runbook.','','']]],
+['Construire et exploiter',[
+['Architecture type','API Gateway → Lambda → Bedrock (Converse) + Knowledge Base, Step Functions pour orchestrer, DynamoDB pour l’état, CloudWatch pour les traces.','',''],
+['Strands Agents','SDK open source d’AWS pour coder des agents (modèle + outils + boucle). Se déploie sur AgentCore Runtime.','',''],
+['Évaluation','Golden set de questions/réponses attendues, LLM-as-a-judge, revue humaine sur échantillon, suivi des régressions à chaque changement de prompt.','',''],
+['LLMOps','Prompts versionnés, évals en CI, déploiement canary des prompts et modèles, suivi qualité et coûts en prod.','',''],
+['Observabilité LLM','Tracer chaque appel : tokens, latence, coût, outils, sources RAG. Invocation logging + CloudWatch, AgentCore Observability (OpenTelemetry).','',''],
+['Pilotage des coûts','Coût = tokens × prix. Leviers : petit modèle et routage, prompt caching, Batch ou Flex, max_tokens, tags et budgets par appli.','Mesurer avant d’optimiser.','']]]
+],
+quiz:[
+['Première chose à faire en début de mission FDE ?',['Choisir le plus gros modèle','Définir le problème et une métrique de succès','Fine-tuner','Écrire le front'],1,'Sans critère mesurable, impossible de prouver la valeur.'],
+['En prod, la facture d’un agent explose. Premier réflexe ?',['Changer de modèle au hasard','Tracer coût et tokens par session et par outil','Couper les Guardrails','Passer en Provisioned Throughput'],1,'On mesure avant d’optimiser.'],
+['Comment éviter qu’un changement de prompt casse la qualité en silence ?',['Tester à la main','Jeu d’éval automatisé en CI','Augmenter la température','Changer de région'],1,'Un golden set rejoué à chaque changement détecte les régressions.'],
+['MCP sert à…',['Chiffrer les prompts','Exposer outils et données aux LLM de façon standard','Entraîner des modèles','Compresser le contexte'],1,'Protocole client/serveur pour outils et ressources.'],
+['Recherche de références produit exactes (codes) dans un RAG ?',['Vecteurs seuls','Recherche hybride mots-clés + vecteurs','Température 0','Plus gros chunks'],1,'BM25 retrouve les termes exacts que les vecteurs ratent.']
+]},
+cloud:{tab:'Cloud',name:'Fondamentaux du cloud',info:'Notions qui reviennent dans tous les examens et entretiens (pas un examen)',dom:[],
+sec:[
+['Réseau',[
+['CIDR','10.0.0.0/16 = 65 536 adresses ; /24 = 256. AWS réserve 5 adresses par sous-réseau (251 utilisables en /24).','',''],
+['Plages privées','10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.','',''],
+['Public vs privé','Public : route 0.0.0.0/0 vers une Internet Gateway (+ IP publique). Privé : sortie via NAT Gateway.','NAT zonale : une par AZ, dans un subnet public. NAT régionale (nov. 2025) : au niveau du VPC, sans subnet.',''],
+['IPv6 et egress-only IGW','IPv6 : adresses publiques, pas de NAT. Egress-only IGW = sortie IPv6 seulement, aucune connexion entrante.','',''],
+['Security Group vs NACL','SG : stateful, allow seulement, niveau ENI. NACL : stateless, allow et deny, niveau subnet, règles par numéro.','NACL : penser aux ports éphémères en sortie.','Le SG se souvient, la NACL est amnésique.'],
+['Peering vs Transit Gateway','Peering : 1-1, non transitif. Transit Gateway : hub pour beaucoup de VPC et le on-prem.','',''],
+['DNS','A/AAAA, CNAME (pas à l’apex), ALIAS Route 53 (apex vers ELB, CloudFront, API Gateway, site S3 ; gratuit), TTL.','',''],
+['Couches OSI utiles','Couche 3 = GWLB (appliances), couche 4 = TCP/UDP/TLS (NLB), couche 7 = HTTP (ALB, WAF, CloudFront).','','']]],
+['Architecture',[
+['Scalabilité verticale vs horizontale','Verticale : machine plus grosse (limite). Horizontale : plus de machines (élastique, nécessite du stateless).','',''],
+['HA vs tolérance aux pannes','HA : reprise rapide avec peu d’interruption. Tolérance aux pannes : aucune interruption, redondance complète.','',''],
+['Stateless','Session stockée hors du serveur (ElastiCache, DynamoDB) pour scaler et remplacer les instances.','',''],
+['Idempotence','Exécuter N fois a le même effet qu’une fois. Clé d’idempotence, indispensable avec SQS/Lambda (at-least-once).','',''],
+['Retries, backoff, jitter','Réessayer les erreurs transitoires avec attente exponentielle + aléa, nombre limité, seulement si idempotent.','',''],
+['Circuit breaker','Après trop d’échecs, couper les appels, répondre en dégradé, puis retester (half-open). Évite les pannes en cascade.','',''],
+['Saga','Transaction distribuée en étapes locales avec compensations. Orchestration (Step Functions) ou chorégraphie (événements).','',''],
+['CQRS et event sourcing','CQRS : modèles séparés lecture/écriture. Event sourcing : l’état = suite d’événements immuables rejouables.','',''],
+['Théorème CAP','En cas de partition, choisir cohérence ou disponibilité. DynamoDB : lecture éventuellement cohérente par défaut, forte en option.','Pas de lecture fortement cohérente sur un GSI.',''],
+['Patterns de cache','Cache-aside (lazy loading) : cache, sinon base puis remplissage. Write-through : écrire en base et en cache. TTL.','','']]],
+['Données',[
+['SQL vs NoSQL','SQL : schéma, jointures, ACID. NoSQL : schéma flexible, scale horizontal, modèle d’accès d’abord.','DynamoDB a aussi des transactions ACID limitées.',''],
+['OLTP vs OLAP','OLTP : transactions courtes (RDS, DynamoDB). OLAP : analyses sur gros volumes (Redshift, Athena).','',''],
+['Data lake','Données brutes dans S3, catalogue Glue, requêtes Athena, gouvernance Lake Formation.','',''],
+['Envelope encryption','Données chiffrées localement par une data key (GenerateDataKey), elle-même chiffrée par la clé KMS.','KMS Encrypt direct : 4 Ko maximum.','']]],
+['DevOps et sécurité',[
+['CI/CD sur AWS','CodePipeline, CodeBuild, CodeDeploy (in-place ou blue/green sur EC2 ; canary/linear pour Lambda et ECS). Souvent GitHub Actions + OIDC vers un rôle IAM.','Canary est une façon de basculer le trafic, pas un type de déploiement EC2.',''],
+['Stratégies de déploiement','All-at-once, rolling, immutable, blue/green, canary (petit % puis tout), linear (paliers).','',''],
+['IaC','CloudFormation, CDK, Terraform : environnements reproductibles, revue de code de l’infra, drift detection.','',''],
+['Observabilité','Logs, métriques, traces (CloudWatch, X-Ray, OpenTelemetry). Alarmes sur les symptômes utilisateur.','',''],
+['Moindre privilège et zero trust','Ne rien supposer du réseau ; authentifier chaque appel ; droits minimaux et temporaires.','','']]]
+],
+quiz:[
+['Adresses utilisables dans un sous-réseau AWS /24 ?',['256','254','251','250'],2,'256 moins 5 réservées = 251.'],
+['Où placer une NAT Gateway publique zonale ?',['Subnet privé','Subnet public de chaque AZ','Hors du VPC','Dans chaque instance'],1,'Elle doit atteindre l’Internet Gateway.'],
+['Peering A-B et B-C : A peut-il parler à C ?',['Oui','Non, le peering n’est pas transitif','Seulement en IPv6','Avec une NACL'],1,'Il faut un peering A-C ou un Transit Gateway.'],
+['Pointer l’apex exemple.com vers un ALB dans Route 53 ?',['CNAME','ALIAS','MX','TXT'],1,'CNAME interdit à l’apex ; l’ALIAS le permet.'],
+['Une Lambda déclenchée par SQS peut traiter deux fois le même message. Que faire ?',['Rien','Rendre le traitement idempotent','Passer en SNS','Plus de RAM'],1,'SQS standard livre au moins une fois.'],
+['10 % du trafic sur la nouvelle version avant bascule complète ?',['Blue/green','Canary','All-at-once','Rolling'],1,'Canary : petite part d’abord ; linear = paliers réguliers.'],
+['Envelope encryption avec KMS, c’est…',['Chiffrer des Go directement avec la clé KMS','Chiffrer avec une data key elle-même chiffrée par KMS','Chiffrer en TLS','Hasher les données'],1,'KMS Encrypt est limité à 4 Ko.'],
+['CI GitHub vers AWS sans clés longue durée ?',['Clés IAM en secret','OIDC vers un rôle IAM','Compte root','Bucket public'],1,'AssumeRoleWithWebIdentity donne des credentials temporaires.'],
+['Instances IPv6 en subnet privé : sortir sans être joignables ?',['NAT Gateway','Egress-only Internet Gateway','Virtual Private Gateway','Transit Gateway'],1,'L’egress-only IGW n’autorise que le sortant en IPv6.'],
+['Une NACL autorise 443 en entrée mais les réponses n’arrivent pas. Pourquoi ?',['Les NACL sont stateful','Stateless : autoriser les ports éphémères en sortie','Il manque une règle de SG','HTTPS bloqué par défaut'],1,'Le retour (1024-65535) doit être autorisé explicitement.'],
+['« Pas plus de 15 min de données perdues » : quel indicateur ?',['RTO','RPO','SLA','MTTR'],1,'RPO = perte de données acceptable.'],
+['Tous les clients réessaient en même temps après une panne. Correction ?',['Retries immédiats','Backoff exponentiel avec jitter','Timeout à 0','Supprimer les retries'],1,'Le jitter désynchronise les tentatives.'],
+['Le paiement échoue après la réservation du stock, sur 3 microservices. Pattern ?',['Two-phase commit global','Saga avec compensation','Cache-aside','Sharding'],1,'La saga annule les étapes déjà faites.'],
+['Lecture DynamoDB fortement cohérente impossible sur…',['La table','Un GSI','GetItem','Query sur la clé de partition'],1,'Les GSI ne font que de l’éventuellement cohérent.']
+]}
+};
+
+const P={
+clf:{
+'6 avantages du cloud':'Tu loues au lieu d’acheter, et tu grandis en un clic.',
+'Modèles de service':'Plus tu montes (IaaS → SaaS), moins tu gères.',
+'Modèles de déploiement':'Public, privé, ou les deux reliés : c’est tout.',
+'Well-Architected : 6 piliers':'Six piliers, et la Durabilité est la petite dernière.',
+'Cloud Adoption Framework (CAF)':'CAF = 3 perspectives métier + 3 techniques. Pas de code, que de l’organisation.',
+'Migration : les 7R':'Rehost = je déménage les meubles tels quels.',
+'Snow Family':'Quand le réseau est trop lent, on envoie un camion de disques.',
+'Région':'Une Région = plusieurs AZ. Tu choisis d’abord pour la loi, puis pour la latence.',
+'Zone de disponibilité (AZ)':'Une AZ tombe ? Ton Multi-AZ ne le remarque même pas.',
+'Edge locations':'Les edges, c’est là où CloudFront garde ton cache près des gens.',
+'Local Zones, Wavelength, Outposts':'Ville = Local Zone, 5G = Wavelength, ton datacenter = Outposts.',
+'Responsabilité partagée':'AWS protège le bâtiment, toi tu fermes ta porte à clé.',
+'IAM':'Donne le strict minimum, jamais plus.',
+'Compte root':'Le root, on le verrouille avec MFA et on n’y touche plus.',
+'IAM Identity Center':'Un seul login pour tous tes comptes AWS.',
+'Organizations et SCP':'Une SCP ne donne rien : elle met un plafond.',
+'Shield':'Shield encaisse le DDoS ; Standard est gratuit pour tout le monde.',
+'WAF':'WAF lit chaque requête HTTP et jette les malveillantes.',
+'GuardDuty':'GuardDuty = le vigile qui surveille les logs 24 h/24.',
+'Inspector':'Inspector cherche les failles connues dans ton code et tes images.',
+'Macie':'Macie trouve les données perso oubliées dans S3.',
+'Security Hub':'Toutes tes alertes sécurité sur un seul tableau.',
+'KMS et CloudHSM':'KMS partagé et simple ; CloudHSM rien qu’à toi.',
+'Artifact':'Un auditeur demande le rapport SOC ? Direction Artifact.',
+'CloudTrail vs Config':'Trail = QUI a fait quoi. Config = À QUOI ça ressemble.',
+'EC2':'EC2 = un serveur à toi, donc ton OS à patcher.',
+'Lambda':'Pas de serveur, pas de frais au repos, 15 min max à l’examen.',
+'ECS, EKS, Fargate':'Fargate = des conteneurs sans aucun serveur à gérer.',
+'Elastic Beanstalk':'Tu donnes le code, Beanstalk fait tout le reste.',
+'S3':'Durabilité 11 neuf : tu perdras ton téléphone avant un objet S3.',
+'EBS, EFS, FSx':'EBS = un disque pour une machine. EFS = un dossier partagé pour toutes.',
+'RDS et Aurora':'Aurora = RDS dopé, copié 6 fois sur 3 AZ.',
+'DynamoDB':'DynamoDB : des millisecondes, quelle que soit la taille.',
+'Redshift et Athena':'Athena = du SQL sur S3 sans rien allumer.',
+'ElastiCache et MemoryDB':'ElastiCache = cache. MemoryDB = cache qui ne perd rien.',
+'CloudFront et Route 53':'Route 53 dit où aller, CloudFront y livre vite.',
+'VPC':'Ton VPC, c’est ton réseau privé à toi dans AWS.',
+'Direct Connect vs VPN':'VPN en une heure, Direct Connect en quelques semaines.',
+'SQS, SNS, EventBridge':'SQS fait attendre, SNS crie à tout le monde, EventBridge aiguille.',
+'CloudWatch':'Si ça se mesure, CloudWatch le voit.',
+'CloudFormation et CDK':'Ton infra devient du code : reproductible et relue.',
+'Trusted Advisor':'Trusted Advisor = le consultant gratuit qui pointe tes gaspillages.',
+'AWS Health Dashboard':'Health Dashboard te dit quand AWS touche à TES ressources.',
+'Compute Optimizer':'Compute Optimizer : « ta machine est trop grosse ».',
+'AWS Marketplace':'Logiciel tiers payé sur ta facture AWS = Marketplace.',
+'Ressources d’aide':'Question communautaire ? re:Post. Expert payant ? Professional Services.',
+'Services IA prêts':'Pas besoin d’entraîner quoi que ce soit : tu appelles l’API.',
+'SageMaker AI':'SageMaker = ton atelier pour fabriquer TON modèle.',
+'Bedrock et Amazon Q':'Bedrock = les modèles par API. Q = l’assistant tout fait.',
+'Modèles de prix EC2':'Interruptible = Spot. Stable sur 1-3 ans = Savings Plans.',
+'Outils de coûts':'Avant = Calculator. Après = Explorer. Alerte = Budgets.',
+'Plans de support':'TAM dans la question ? Pense Enterprise.',
+'Facturation consolidée':'Une facture, et les remises volume s’additionnent.',
+'Free Tier':'Nouveau compte = crédits et 6 mois, pas 12.',
+'Ce qui est gratuit':'Entrer dans AWS est gratuit, en sortir se paie.'},
+saa:{
+'Évaluation des politiques IAM':'Un seul Deny explicite et c’est non, quoi qu’il arrive.',
+'Rôles cross-account':'Entre comptes, on emprunte un rôle, on ne partage pas de clés.',
+'Bucket policy vs ACL':'Les ACL, c’est le passé : bucket policy partout.',
+'Chiffrement S3':'Audit des clés demandé ? SSE-KMS, sans hésiter.',
+'KMS avancé':'Une base non chiffrée ne se chiffre pas : elle se recopie chiffrée.',
+'Secrets Manager vs Parameter Store':'Le mot « rotation » = Secrets Manager.',
+'VPC endpoints':'S3 ou DynamoDB en privé ? Gateway endpoint, gratuit.',
+'S3 Object Lock':'Compliance : même le root ne peut rien effacer.',
+'URL présignée S3':'Un lien qui expire, pas un bucket public.',
+'CloudFront OAC':'OAC : le bucket ne parle qu’à CloudFront.',
+'Cognito':'User Pool te connecte, Identity Pool t’ouvre AWS.',
+'ACM':'Certificat CloudFront ? Toujours en us-east-1.',
+'Control Tower et Firewall Manager':'Beaucoup de comptes à cadrer ? Control Tower.',
+'Network Firewall':'Filtrer les domaines sortants d’un VPC = Network Firewall.',
+'RDS Multi-AZ vs Read Replica':'Multi-AZ te sauve, Read Replica t’accélère.',
+'RDS Proxy':'Lambda qui noie la base en connexions ? RDS Proxy.',
+'Aurora':'Aurora bascule en moins de 30 s, et de région en moins d’une minute.',
+'DynamoDB':'Microsecondes = DAX. Multi-région actif-actif = Global Tables.',
+'Stratégies DR':'Plus c’est chaud, plus c’est rapide et cher.',
+'RPO et RTO':'RPO = combien je perds. RTO = combien j’attends.',
+'Auto Scaling':'Target tracking : tu fixes la cible, AWS tient le cap.',
+'Load balancers':'HTTP et chemins = ALB. IP fixe et vitesse brute = NLB.',
+'Découplage SQS':'SQS = l’amortisseur entre le pic et ton backend.',
+'Route 53 routing':'Failover = health check. Latency = le plus rapide. Geo = le pays.',
+'AWS Backup':'Une seule console pour sauvegarder tous tes services.',
+'Réplication S3':'Pas de versioning, pas de réplication.',
+'EBS snapshots':'Un snapshot ne copie que ce qui a changé.',
+'Types d’instances':'C = Calcul, R = RAM, I = IOPS, G/P = GPU.',
+'Placement groups':'Cluster = collés pour la vitesse. Spread = éloignés pour survivre.',
+'EBS':'Besoin d’IOPS sans payer de la taille ? gp3.',
+'Instance store':'Instance store : ultra rapide, mais tout disparaît à l’arrêt.',
+'Caching':'La requête la plus rapide est celle que tu ne fais pas.',
+'Performance S3':'Plus de préfixes = plus de débit.',
+'Global Accelerator vs CloudFront':'Pas de cache et du TCP/UDP ? Global Accelerator.',
+'Kinesis Data Streams vs SQS':'On veut relire ? Kinesis. On consomme et on jette ? SQS.',
+'Streaming':'Firehose livre, Data Streams laisse rejouer.',
+'Analytics':'SQL sur S3 = Athena. Entrepôt = Redshift. ETL = Glue.',
+'Classes S3 et lifecycle':'Plus c’est froid, moins c’est cher, plus c’est long à ressortir.',
+'Savings Plans':'Compute SP suit ton code partout : EC2, Fargate, Lambda.',
+'Spot':'Spot pour tout ce qui peut s’arrêter sans drame.',
+'NAT Gateway':'La NAT coûte cher : contourne-la avec des endpoints.',
+'Transfert de données':'Entrer est gratuit, changer d’AZ coûte, sortir coûte plus.',
+'Serverless':'Charge irrégulière ? Paie seulement quand ça tourne.',
+'Storage Gateway':'Ton serveur local croit parler à un disque, c’est S3 derrière.',
+'DataSync et Transfer Family':'Migrer en ligne = DataSync. SFTP vers S3 = Transfer Family.',
+'Peering vs Transit Gateway':'Plus de quelques VPC ? Transit Gateway, le rond-point.',
+'Direct Connect résilient':'Direct Connect n’est pas chiffré : ajoute un VPN.',
+'DMS + SCT':'Moteurs différents : SCT convertit, DMS transporte.',
+'Lambda':'Plus de 15 min à l’examen ? Ce n’est pas Lambda.',
+'Step Functions':'Long et audité = Standard. Court et massif = Express.',
+'API Gateway':'Besoin de cache ou de clés API ? REST, pas HTTP.',
+'EventBridge':'EventBridge sait aussi rejouer les événements passés.',
+'SQS + Lambda':'Visibility timeout = 6 fois le timeout Lambda.'},
+bedrock:{
+'Bedrock':'Un seul service, une vingtaine de fournisseurs de modèles.',
+'APIs Bedrock':'Par défaut, Converse : un seul format pour tous les modèles.',
+'Service tiers':'Pressé = Priority. Patient = Flex à moitié prix.',
+'Batch et Provisioned Throughput':'Pas pressé et en masse ? Batch, -50 %.',
+'Cross-region inference':'Plus de débit en répartissant sur plusieurs régions.',
+'Prompt caching':'Ne repaie pas 10 fois le même long prompt.',
+'Knowledge Bases':'Knowledge Bases = ton RAG clé en main.',
+'AgentCore':'AgentCore = tout ce qu’il faut pour qu’un agent tienne en prod.',
+'Bedrock Agents (Classic)':'Nouveau projet d’agent ? AgentCore, plus Agents Classic.',
+'Guardrails':'Guardrails filtre ce qui entre et ce qui sort, pour n’importe quel modèle.',
+'Automated Reasoning checks':'Pas « probablement juste » : prouvé juste.',
+'Model evaluation':'Pas de mesure, pas de preuve que ton modèle est bon.',
+'Fine-tuning vs continued pre-training':'Exemples étiquetés = fine-tuning. Texte brut = pre-training.',
+'Servir un modèle custom':'Modèle custom ≠ forcément Provisioned Throughput.',
+'Distillation':'Le grand modèle enseigne, le petit travaille pour moins cher.',
+'Reinforcement fine-tuning':'Pas d’exemples ? Donne une note, le modèle apprend.',
+'RAG ou fine-tuning ?':'RAG = ce qu’il sait. Fine-tuning = comment il parle.',
+'Token':'Tu paies au token, en entrée comme en sortie.',
+'Température et top-p':'Besoin de réponses stables ? Température basse.',
+'Fenêtre de contexte':'Tout ce qui dépasse la fenêtre, le modèle ne le voit pas.',
+'Embeddings':'Un embedding transforme le sens en coordonnées.',
+'RAG':'Le RAG donne les bonnes pages au modèle avant qu’il réponde.',
+'Chunking':'Mauvais découpage = mauvais RAG, quel que soit le modèle.',
+'Reranking':'Bons documents mal classés ? Un reranker.',
+'Recherche hybride':'Les vecteurs ratent les codes exacts, les mots-clés non.',
+'Tool use':'Le modèle demande l’outil, c’est ton code qui l’exécute.',
+'MCP':'MCP = la prise USB des outils pour les LLM.',
+'Hallucination':'Un modèle sans sources invente avec aplomb.',
+'Prompt injection':'Toute donnée externe peut contenir un ordre caché.',
+'SageMaker AI':'Ton propre modèle à entraîner ? SageMaker.',
+'Amazon Q et Kiro':'Q Developer s’efface, Kiro prend la relève.',
+'Services IA prêts':'Texte, image, voix : une API par besoin, zéro entraînement.'},
+fde:{
+'Rôle du FDE':'Le FDE transforme un besoin client en système qui tourne.',
+'Découverte':'Pas de métrique, pas de mission.',
+'POC → prod':'Un POC sans jeu d’éval n’est qu’une démo.',
+'Architecture type':'API Gateway → Lambda → Bedrock : ton terrain de jeu.',
+'Strands Agents':'Strands pour coder l’agent, AgentCore pour le faire tourner.',
+'Évaluation':'Chaque changement de prompt repasse le golden set.',
+'LLMOps':'Un prompt se versionne et se déploie comme du code.',
+'Observabilité LLM':'Ce que tu ne traces pas, tu ne peux pas le réparer.',
+'Pilotage des coûts':'Mesure d’abord, optimise ensuite.'},
+cloud:{
+'CIDR':'Un /24 sur AWS = 251 adresses, pas 256.',
+'Plages privées':'10, 172.16, 192.168 : les trois adresses privées à connaître.',
+'Public vs privé':'Public = route vers l’Internet Gateway. Sinon, privé.',
+'IPv6 et egress-only IGW':'IPv6 sortant seulement ? Egress-only IGW.',
+'Security Group vs NACL':'Le SG se souvient des réponses, la NACL les oublie.',
+'Peering vs Transit Gateway':'Le peering ne se transmet pas : A-B + B-C ≠ A-C.',
+'DNS':'À l’apex, jamais de CNAME : ALIAS.',
+'Couches OSI utiles':'L4 = NLB. L7 = ALB.',
+'Scalabilité verticale vs horizontale':'Vertical a une limite, horizontal non.',
+'HA vs tolérance aux pannes':'HA = on se relève vite. Tolérance = on ne tombe pas.',
+'Stateless':'Aucune session sur le serveur, et tu scales sans peur.',
+'Idempotence':'Rejouer ne doit rien casser.',
+'Retries, backoff, jitter':'Réessaie, mais de moins en moins vite et pas tous ensemble.',
+'Circuit breaker':'Le service est malade ? On arrête de l’appeler un moment.',
+'Saga':'Pas de transaction globale : on annule étape par étape.',
+'CQRS et event sourcing':'Écrire et lire n’ont pas besoin du même modèle.',
+'Théorème CAP':'Réseau coupé : cohérent ou disponible, pas les deux.',
+'Patterns de cache':'Cache-aside : on ne met en cache que ce qu’on demande.',
+'SQL vs NoSQL':'NoSQL : tu dessines tes accès avant tes tables.',
+'OLTP vs OLAP':'OLTP = la caisse. OLAP = le bilan annuel.',
+'Data lake':'Tout dans S3 d’abord, la structure ensuite.',
+'Envelope encryption':'KMS chiffre la clé, la clé chiffre les données.',
+'CI/CD sur AWS':'En CI, OIDC plutôt que des clés stockées.',
+'Stratégies de déploiement':'Canary = un petit groupe goûte avant tout le monde.',
+'IaC':'Si ce n’est pas dans le code, ça n’existe pas.',
+'Observabilité':'Alerte sur ce que l’utilisateur ressent, pas sur le CPU.',
+'Moindre privilège et zero trust':'Ne fais confiance à rien par défaut, même en interne.'}
+};
+
+const Q={};
+Q.clf=[
+['Une boutique en ligne veut ajouter et retirer des serveurs automatiquement selon le trafic. Quel avantage du cloud ?',['Économies d’échelle','Élasticité','Durabilité','Portée mondiale'],1,'Élasticité = la capacité suit la demande, à la hausse comme à la baisse.'],
+['Pourquoi AWS peut-il baisser ses prix au fil du temps ?',['Économies d’échelle','Paiement à l’usage','Élasticité','Haute disponibilité'],0,'Des millions de clients mutualisés = un coût unitaire plus bas pour tous.'],
+['Une équipe veut tester une idée en quelques minutes, puis tout supprimer sans frais. Quel avantage ?',['Durabilité','Économies d’échelle','Conformité','Rapidité et agilité'],3,'Agilité = expérimenter vite, échouer pour pas cher.'],
+['Quel pilier Well-Architected vise à se rétablir automatiquement après une panne ?',['Fiabilité','Efficacité des performances','Excellence opérationnelle','Sécurité'],0,'Fiabilité = l’appli tombe, l’appli se relève toute seule.'],
+['Quel pilier Well-Architected conseille le serverless et un déploiement mondial en minutes ?',['Fiabilité','Optimisation des coûts','Efficacité des performances','Durabilité'],2,'Performance = la bonne ressource, à la bonne taille, partout, vite.'],
+['Gérer l’infrastructure en code et faire de petits changements réversibles : quel pilier ?',['Optimisation des coûts','Fiabilité','Sécurité','Excellence opérationnelle'],3,'Excellence opérationnelle = opérer en code, par petits pas réversibles.'],
+['Selon le Cloud Adoption Framework, quelle perspective couvre formation et culture des équipes ?',['People','Governance','Platform','Operations'],0,'People = les humains : compétences, culture, organisation.'],
+['Quelle perspective du CAF pilote le programme cloud, ses bénéfices et sa gestion financière ?',['Governance','Business','People','Security'],0,'Governance = piloter le programme : risques, budget, bénéfices.'],
+['Une entreprise migre sa base MySQL vers Amazon RDS sans toucher au code. Quelle stratégie ?',['Retain','Rehost','Refactor','Replatform'],3,'Replatform = lift and reshape : un gain rapide, zéro réécriture.'],
+['Une entreprise remplace son CRM maison par une solution SaaS. Quelle stratégie ?',['Rehost','Repurchase','Relocate','Retire'],1,'Repurchase = on rachète : on passe au SaaS.'],
+['Côté coûts, que change principalement le passage au cloud ?',['Coûts fixes → coûts variables','Coûts variables → coûts fixes','OPEX → CAPEX','Plus de licences à payer'],0,'Le cloud échange l’achat de serveurs contre une facture à l’usage.'],
+['Sur Amazon RDS, qui applique les correctifs du moteur de base de données ?',['Le client','AWS','Le client via SSH','Un partenaire AWS'],1,'Service managé : AWS patche l’OS et le moteur, toi tu configures.'],
+['Quel contrôle est partagé entre AWS et le client ?',['Chiffrement des données client','Sécurité physique des datacenters','Gestion des correctifs','Destruction des disques'],2,'Contrôles partagés : correctifs, configuration, sensibilisation et formation.'],
+['Avec AWS Lambda, de quoi le client reste-t-il responsable ?',['L’hyperviseur','Le patch du système d’exploitation','Le matériel des serveurs','Son code et ses permissions IAM'],3,'Serverless : AWS gère tout sous ton code, jamais ton code.'],
+['Une appli sur EC2 doit lire un bucket S3. Quelle méthode est la plus sûre ?',['Des clés d’accès dans le code','Un rôle IAM attaché','Les identifiants du root','Un bucket public'],1,'Rôle IAM = identifiants temporaires, jamais de clé en dur.'],
+['Une entreprise veut stocker ses mots de passe de base et les faire tourner automatiquement. Quel service ?',['AWS KMS','AWS Secrets Manager','AWS Artifact','Amazon Macie'],1,'Secrets Manager garde ET fait tourner tes secrets.'],
+['Obtenir des certificats TLS publics gratuits, renouvelés automatiquement, pour un load balancer ?',['AWS Certificate Manager','AWS KMS','AWS CloudHSM','IAM Identity Center'],0,'ACM = HTTPS gratuit, renouvelé sans y penser.'],
+['Une entreprise veut collecter en continu des preuves pour son audit PCI DSS. Quel service ?',['Amazon Inspector','AWS Artifact','AWS Audit Manager','AWS Shield'],2,'Artifact = les rapports d’AWS ; Audit Manager = les preuves des tiens.'],
+['Scanner les images de conteneurs Amazon ECR à la recherche de vulnérabilités connues ?',['AWS Shield','Amazon GuardDuty','Amazon Inspector','Amazon Detective'],2,'Inspector traque les failles connues avant qu’on les exploite.'],
+['Une entreprise veut bloquer les injections SQL devant son Application Load Balancer. Quel service ?',['AWS Shield Standard','AWS WAF','Network ACL','Amazon Inspector'],1,'Attaque web couche 7 = WAF.'],
+['Quel pare-feu agit au niveau de l’instance et autorise automatiquement les réponses ?',['Groupe de sécurité','Network ACL','AWS WAF','Table de routage'],0,'Security Group : stateful, collé à l’instance.'],
+['Interdire l’usage d’une Région à tous les comptes d’une organisation ?',['Une règle AWS Config','Une politique IAM par utilisateur','Une SCP d’AWS Organizations','Une alerte AWS Budgets'],2,'SCP = plafond de droits pour un compte entier.'],
+['Quelle est la bonne pratique prioritaire pour protéger le compte root ?',['Le partager à l’équipe','Créer des clés d’accès','Activer la MFA','L’utiliser au quotidien'],2,'Root : MFA, aucune clé d’accès, presque jamais utilisé.'],
+['Une entreprise veut une connexion unique de ses employés à plusieurs comptes AWS. Quel service ?',['Un utilisateur IAM par compte','Amazon Cognito','AWS Directory Service','IAM Identity Center'],3,'Identity Center = une connexion, tous les comptes. Cognito = tes clients.'],
+['Une loi impose que les données clients restent en Allemagne. Que faire ?',['Choisir une Région en Allemagne','Activer Amazon CloudFront','Utiliser plusieurs AZ','Activer S3 Transfer Acceleration'],0,'Souveraineté : tes données restent dans la Région que tu choisis.'],
+['Une appli mobile 5G exige une latence de quelques millisecondes. Quelle infrastructure ?',['Amazon CloudFront','AWS Outposts','Une Région AWS','AWS Wavelength'],3,'Wavelength = AWS au cœur du réseau 5G des opérateurs.'],
+['Une équipe veut exécuter des conteneurs sans gérer de serveurs. Quel service ?',['AWS Fargate','Amazon EC2','Amazon Lightsail','AWS Outposts'],0,'Fargate = conteneurs serverless : tu donnes l’image, AWS fait le reste.'],
+['Ajouter ou retirer des instances EC2 selon la charge CPU ?',['AWS Compute Optimizer','Elastic Load Balancing','Amazon EC2 Auto Scaling','Amazon CloudFront'],2,'Auto Scaling ajuste le nombre ; ELB répartit le trafic.'],
+['Une entreprise veut migrer sa base vers AWS avec un minimum d’interruption. Quel service ?',['AWS DMS','AWS DataSync','AWS Backup','Amazon Athena'],0,'DMS réplique la base pendant qu’elle continue de tourner.'],
+['Des données S3 ont des accès imprévisibles. Quelle classe optimise le coût sans effort ?',['S3 Intelligent-Tiering','S3 Standard','S3 One Zone-IA','S3 Glacier Deep Archive'],0,'Accès imprévisible = Intelligent-Tiering déplace les objets pour toi.'],
+['Plusieurs instances Linux doivent partager le même système de fichiers. Quel service ?',['S3 Glacier Flexible Retrieval','Amazon EBS','Instance store','Amazon EFS'],3,'EFS = NFS partagé multi-AZ ; EBS = le disque d’une instance.'],
+['Centraliser et automatiser les sauvegardes d’EBS, RDS et DynamoDB ?',['AWS Storage Gateway','AWS Backup','Amazon S3 Glacier','AWS DataSync'],1,'AWS Backup = une politique, tous tes services sauvegardés.'],
+['Ingérer en temps réel les flux de clics de millions d’utilisateurs ?',['Amazon Kinesis Data Streams','Amazon Athena','AWS Glue','Amazon Redshift'],0,'Kinesis = les données en mouvement, en temps réel.'],
+['Préparer, transformer et cataloguer des données (ETL) sans serveur ?',['Amazon QuickSight','Amazon Kinesis','AWS Glue','Amazon Kendra'],2,'Glue = la colle : extraire, transformer, cataloguer.'],
+['Les employés veulent chercher dans les documents internes en langage naturel. Quel service ?',['Amazon Lex','Amazon Comprehend','Amazon Textract','Amazon Kendra'],3,'Kendra = le moteur de recherche d’entreprise, dopé au ML.'],
+['Une entreprise veut un chatbot vocal et texte pour son service client. Quel service ?',['Amazon Translate','Amazon Polly','Amazon Kendra','Amazon Lex'],3,'Lex = la technologie conversationnelle d’Alexa, pour tes chatbots.'],
+['Intégrer Claude ou Llama par API, sans gérer d’infrastructure ?',['Amazon Comprehend','Amazon SageMaker AI','Amazon Bedrock','AWS Glue'],2,'Bedrock = modèles de fondation à la demande, par simple API.'],
+['Une équipe veut découpler deux composants avec une file de messages. Quel service ?',['Amazon EventBridge','Amazon SNS','Amazon SQS','AWS Step Functions'],2,'SQS = file d’attente ; SNS = mégaphone.'],
+['Accélérer une appli TCP/UDP mondiale avec des adresses IP statiques ?',['Amazon CloudFront','AWS Global Accelerator','Amazon Route 53','AWS Direct Connect'],1,'Global Accelerator = 2 IP anycast fixes + le réseau privé AWS.'],
+['Déployer la même infrastructure à l’identique dans plusieurs comptes, via des modèles ?',['AWS Systems Manager','AWS CloudFormation','AWS Config','AWS Elastic Beanstalk'],1,'CloudFormation = l’infra écrite une fois, déployée partout.'],
+['Usage de calcul stable sur 3 ans, sans interruption, sur EC2, Fargate et Lambda. Meilleure option ?',['On-Demand','EC2 Instance Savings Plans','Spot Instances','Compute Savings Plans'],3,'Compute Savings Plans : engagement en $/h, couvre EC2, Fargate et Lambda.'],
+['Une entreprise veut une alerte quand ses dépenses prévues dépassent 1 000 $. Quel service ?',['AWS Cost Explorer','AWS Budgets','AWS Pricing Calculator','AWS Artifact'],1,'Budgets alerte ; Explorer analyse ; Calculator estime.'],
+['Une entreprise veut répartir sa facture AWS par projet. Que doit-elle utiliser ?',['Une Région par projet','Des groupes de sécurité','AWS Artifact','Des balises de répartition des coûts'],3,'Tag activé = une colonne de coût par projet dans la facture.'],
+['Quel transfert de données est en général gratuit ?',['Sortant vers internet','Entrant depuis internet','Entre deux Régions','Entre deux AZ'],1,'Entrer dans AWS est gratuit ; en sortir se paie.'],
+['Garantir de la capacité EC2 dans une AZ précise, sans engagement de 1 ou 3 ans ?',['Savings Plans','Spot Instances','Réservation de capacité à la demande','Dedicated Hosts'],2,'Capacity Reservation = place garantie, payée à l’heure, sans engagement.'],
+];
+
+Q.saa=[
+['Des développeurs doivent créer des rôles IAM pour leurs Lambda sans jamais dépasser leurs propres droits. Solution ?',['Permission boundary imposée sur les rôles créés','SCP appliquée au compte de gestion','Groupe IAM AdministratorAccess','Bucket policy restrictive'],0,'La permission boundary plafonne les droits d’un rôle, même créé par délégation.'],
+['L’équipe sécurité veut voir quelles IP sont rejetées par les security groups d’un VPC. Quel service ?',['AWS CloudTrail','AWS Config','VPC Flow Logs','Amazon Inspector'],2,'Flow Logs = trafic IP ACCEPT/REJECT ; CloudTrail = appels d’API.'],
+['Un IDS tiers doit analyser le contenu complet des paquets réseau d’instances EC2. Quelle fonctionnalité ?',['VPC Flow Logs','Amazon GuardDuty','VPC Traffic Mirroring','Network ACL en mode audit'],2,'Traffic Mirroring copie les paquets ; Flow Logs ne voient que les métadonnées.'],
+['Des données chiffrées KMS en eu-west-1 sont répliquées en us-east-1 et doivent y être déchiffrées sans appel cross-region. Solution ?',['Clé gérée par AWS','SSE-S3 dans chaque région','CloudHSM dans chaque région','Clé KMS multi-Région'],3,'Clés multi-Région : même ID, même matériel ; on chiffre ici, déchiffre là-bas.'],
+['Site critique ciblé par des DDoS : il faut une équipe d’experts 24/7 et une protection contre les surcoûts de scaling.',['AWS Shield Standard','AWS Shield Advanced','AWS WAF seul','Amazon GuardDuty'],1,'Shield Advanced : équipe SRT 24/7 et crédits pour les surcoûts dus au DDoS.'],
+['Une API derrière CloudFront subit des rafales de requêtes venant de quelques IP. Bloquer au-delà d’un seuil, au plus simple ?',['Network ACL qui bloque les IP','Security group sur CloudFront','AWS Shield Standard','Règle rate-based AWS WAF'],3,'Règle rate-based WAF : au-delà du seuil par IP, blocage automatique.'],
+['Détecter automatiquement des données personnelles (PII) dans des milliers de buckets S3 ?',['Amazon Macie','Amazon Inspector','Amazon GuardDuty','AWS Config'],0,'Macie traque les données sensibles dans S3 ; Inspector traque les vulnérabilités.'],
+['Détecter sans agent une instance compromise qui mine des cryptomonnaies, à partir des logs AWS ?',['Amazon Inspector','AWS Shield Advanced','Amazon GuardDuty','Amazon Macie'],2,'GuardDuty analyse CloudTrail, Flow Logs et DNS pour détecter les menaces.'],
+['Data lake S3 : donner aux analystes l’accès à certaines colonnes seulement, de façon centralisée ?',['Bucket policies par préfixe','Utilisateurs IAM par analyste','AWS Lake Formation','Amazon Macie'],2,'Lake Formation gère des droits fins, colonnes et lignes, sur tout le data lake.'],
+['Les employés doivent se connecter une seule fois, avec l’annuaire d’entreprise, à 50 comptes d’une Organization.',['Utilisateurs IAM dans chaque compte','Cognito User Pool','Clés d’accès partagées','AWS IAM Identity Center'],3,'Identity Center : un seul login fédéré pour tous les comptes de l’Organization.'],
+['Partager les subnets d’un VPC central avec d’autres comptes de l’Organization, sans les dupliquer ?',['AWS RAM (partage de VPC)','VPC peering','Un VPC copié par compte','Interface endpoints'],0,'RAM partage subnets, Transit Gateway et autres ressources entre comptes.'],
+['Des abonnés payants doivent lire des centaines de vidéos privées via CloudFront, sans changer les URL.',['URL signées CloudFront','Cookies signés CloudFront','URL présignées S3','Bucket S3 public'],1,'Cookies signés : plusieurs fichiers ; URL signée : un seul fichier.'],
+['Des messages SQS sont traités deux fois car chaque traitement dure 2 minutes. Correctif ?',['Activer le long polling','Réduire la période de rétention','Augmenter le visibility timeout','Remplacer SQS par SNS'],2,'Visibility timeout supérieur au traitement, sinon le message réapparaît.'],
+['Un message mal formé échoue en boucle et encombre les workers SQS. Que mettre en place ?',['Long polling','Dead-letter queue avec maxReceiveCount','File FIFO','Delay queue'],1,'Après N échecs, la DLQ isole le message toxique pour analyse.'],
+['Failover Route 53 vers une région de secours, mais la ressource primaire est dans un subnet privé. Comment la surveiller ?',['Health check HTTP direct sur l’IP privée','Routage Geolocation','Routage Simple','Health check basé sur une alarme CloudWatch'],3,'Les health checkers sont publics : pour du privé, surveillez une alarme CloudWatch.'],
+['Une appli legacy garde la session en mémoire ; derrière l’ALB, les utilisateurs sont déconnectés. Correctif immédiat sans code ?',['Activer les sticky sessions sur l’ALB','Remplacer l’ALB par un NLB','Activer le cross-zone load balancing','Augmenter l’idle timeout'],0,'Sticky = rustine rapide ; la vraie solution externalise la session dans ElastiCache.'],
+['Des instances renvoient des erreurs 500 mais l’Auto Scaling group ne les remplace jamais. Correctif ?',['Augmenter le cooldown','Activer le health check ELB sur l’ASG','Passer en scheduled scaling','Prendre des instances plus grosses'],1,'Par défaut, l’ASG ne voit que l’état EC2 : activez le health check ELB.'],
+['Remplacer une librairie de bandes on-premises par le cloud sans changer le logiciel de sauvegarde ?',['Amazon S3 File Gateway','Volume Gateway en mode stocké','AWS DataSync','Tape Gateway'],3,'Tape Gateway émule des bandes virtuelles stockées dans S3 puis Glacier.'],
+['Un script a supprimé par erreur des items DynamoDB ; il faut restaurer l’état d’il y a 2 heures.',['DynamoDB Global Tables','Point-in-time recovery (PITR)','DynamoDB Accelerator (DAX)','DynamoDB Streams'],1,'PITR restaure la table à la seconde près, jusqu’à 35 jours en arrière.'],
+['Une commande doit déclencher 3 traitements indépendants, chacun avec ses propres retries. Architecture ?',['Une seule file SQS partagée','Lambda synchrones chaînées','SNS vers trois files SQS','Cron sur une instance EC2'],2,'Fan-out SNS + SQS : chaque consommateur a sa file, ses retries, son rythme.'],
+['Les invocations Lambda asynchrones qui échouent après les retries doivent être conservées pour retraitement.',['Destination on-failure vers SQS','Augmenter la mémoire Lambda','Provisioned Concurrency','Réduire le timeout'],0,'La destination on-failure capture l’événement et l’erreur après les retries.'],
+['Un cache de sessions doit survivre à la panne d’un nœud grâce à la réplication et au failover.',['ElastiCache for Memcached','ElastiCache (Redis OSS) Multi-AZ','DynamoDB Accelerator (DAX)','Instance store EC2'],1,'Redis/Valkey : réplication, failover, persistance ; Memcached : simple, multithread, sans réplication.'],
+['Réécrire des en-têtes HTTP à chaque requête viewer, en moins d’une milliseconde, au plus bas coût ?',['Lambda@Edge','Lambda régionale derrière l’ALB','CloudFront Functions','Cache d’API Gateway'],2,'CloudFront Functions : léger et ultra-rapide ; Lambda@Edge : réseau, corps, événements origin.'],
+['Sur l’événement origin request, il faut appeler une API externe pour choisir l’origine dynamiquement.',['CloudFront Functions','Cache policy CloudFront','Origin Shield','Lambda@Edge'],3,'Appel réseau ou événement origin : Lambda@Edge obligatoire.'],
+['Calcul HPC sur des données stockées dans S3, avec un système de fichiers parallèle à très haut débit ?',['Amazon FSx for Lustre','Amazon EFS Standard','Amazon FSx for Windows File Server','S3 Glacier Instant Retrieval'],0,'Lustre = HPC ; il se lie nativement à un bucket S3.'],
+['Des utilisateurs du monde entier envoient de gros fichiers vers un bucket unique, et l’upload est lent.',['Réplication S3 CRR','S3 Transfer Acceleration','Gateway endpoint S3','CloudFront avec cache des GET'],1,'Transfer Acceleration entre par l’edge le plus proche puis suit le backbone AWS.'],
+['Les instances mettent 10 minutes à s’initialiser ; le scale-out arrive trop tard lors des pics.',['Augmenter le cooldown','Spot Instances','Spread placement group','Warm pool sur l’Auto Scaling group'],3,'Warm pool : des instances pré-initialisées prêtes à entrer en service.'],
+['Requêtes SQL ponctuelles sur des logs Parquet dans S3, sans infrastructure à gérer ?',['Cluster Redshift provisionné','Amazon Athena','Cluster EMR permanent','RDS for PostgreSQL'],1,'Athena : SQL serverless directement sur S3, facturé aux données scannées.'],
+['Un entrepôt Redshift doit joindre ses tables avec des données froides restées dans S3, sans les charger.',['Charger tout avec COPY','Exporter vers DynamoDB','Redshift Spectrum','AWS Glue DataBrew'],2,'Spectrum : Redshift interroge S3 directement, sans chargement.'],
+['Migrer des jobs Spark et Hive on-premises avec un minimum de réécriture ?',['Amazon EMR','Amazon Athena','AWS Lambda','Amazon Kinesis Data Streams'],0,'EMR = Hadoop et Spark managés : vos jobs migrent tels quels.'],
+['Des CSV arrivent dans S3 et doivent être catalogués automatiquement pour être requêtés avec Athena.',['Amazon EMR','AWS DMS','Kinesis Data Streams','Crawler AWS Glue et Data Catalog'],3,'Le crawler Glue déduit le schéma et remplit le Data Catalog.'],
+['API Lambda au trafic prévisible : la latence des démarrages à froid est inacceptable.',['Reserved concurrency','Provisioned Concurrency','Augmenter le timeout','Ajouter une DLQ'],1,'Provisioned = environnements préchauffés ; Reserved = simple quota garanti.'],
+['Les consommateurs SQS font énormément de réceptions vides et la facture grimpe. Le plus économique ?',['Activer le long polling (20 s)','Interroger plus souvent','Passer en file FIFO','Utiliser une delay queue'],0,'Long polling attend jusqu’à 20 s : moins d’appels vides, moins de coûts.'],
+['Table DynamoDB au trafic stable et prévisible 24/7. Mode de capacité le plus économique ?',['On-demand','DAX devant la table','Provisioned avec auto scaling','Global Tables'],2,'Prévisible → provisionné ; imprévisible ou nouveau → on-demand.'],
+['Base de dev relationnelle utilisée quelques heures par jour, de façon imprévisible. Le plus économique ?',['RDS Multi-AZ provisionnée','Reserved Instance 3 ans','Aurora Global Database','Aurora Serverless v2'],3,'Serverless v2 ajuste les ACU à la charge, jusqu’à 0 en pause.'],
+['Fichiers EFS rarement lus après 30 jours : réduire le coût sans modifier l’application ?',['Migrer vers EBS gp3','Lifecycle EFS vers Infrequent Access','Passer sur instance store','Déplacer vers S3 Glacier Deep Archive'],1,'La lifecycle EFS bascule les fichiers froids vers IA puis Archive, sans changer l’appli.'],
+['Identifier les instances EC2 et fonctions Lambda surdimensionnées, avec recommandations de taille ?',['AWS Budgets','Cost and Usage Report','AWS Compute Optimizer','AWS CloudTrail'],2,'Compute Optimizer recommande la bonne taille à partir de l’usage réel.'],
+['Être alerté dès que le coût prévisionnel du mois dépasse 1 000 $ ?',['AWS Budgets','AWS Cost Explorer','AWS Compute Optimizer','AWS CloudTrail'],0,'Budgets alerte sur le réel ou le prévu ; Cost Explorer sert à analyser.'],
+['Des milliers de jobs de rendu tolérants aux interruptions, sans gérer de cluster, au moindre coût ?',['EC2 On-Demand permanentes','Lambda avec timeout 15 min','Reserved Instances','AWS Batch sur Spot'],3,'Batch orchestre les files de jobs ; Spot coûte jusqu’à 90 % moins cher.'],
+['Usage mixte EC2, Fargate et Lambda, qui change souvent de famille et de région. Engagement 1 an ?',['Compute Savings Plan','EC2 Instance Savings Plan','Reserved Instances standard','Spot Instances'],0,'Compute Savings Plan couvre EC2, Fargate et Lambda, toutes familles et régions.']
+];
+
+Q.bedrock=[
+['Prédire le prix d’un logement à partir d’un historique de ventes étiqueté ?',['Clustering','Régression supervisée','Réduction de dimension','Apprentissage par renforcement'],1,'Étiquettes + valeur numérique à prédire = régression supervisée.'],
+['Segmenter des clients en groupes, sans aucune étiquette ?',['Clustering (k-means)','Classification','Régression linéaire','Fine-tuning'],0,'Pas d’étiquettes : on regroupe par similarité, c’est du non supervisé.'],
+['Un modèle fait 99 % en entraînement et 70 % en test. Diagnostic ?',['Sous-apprentissage','Dérive des données','Fuite de prompt','Surapprentissage (overfitting)'],3,'Brillant à l’entraînement, faible en test : il a appris par cœur.'],
+['Détection de fraude rare : rater une fraude coûte très cher. Métrique prioritaire ?',['Rappel (recall)','Accuracy','RMSE','Latence'],0,'Le rappel compte les vraies fraudes réellement attrapées.'],
+['Évaluer un modèle qui prévoit un chiffre d’affaires mensuel ?',['F1-score','AUC-ROC','RMSE','BLEU'],2,'Prédire un nombre : on mesure l’écart aux vraies valeurs.'],
+['SageMaker AI : scorer 10 millions de lignes chaque nuit, sans endpoint permanent ?',['Endpoint temps réel','Serverless Inference','Provisioned Throughput','Batch Transform'],3,'Batch Transform traite tout le lot puis s’éteint.'],
+['SageMaker AI : requêtes de 500 Mo, plusieurs minutes de traitement, réponse non immédiate ?',['Asynchronous Inference','Endpoint temps réel','Serverless Inference','Batch Transform'],0,'Async met en file les grosses requêtes longues, résultat écrit dans S3.'],
+['Déployer en quelques clics un modèle open source pré-entraîné dans SageMaker AI ?',['SageMaker JumpStart','SageMaker Clarify','SageMaker Ground Truth','SageMaker Model Monitor'],0,'JumpStart : catalogue de modèles prêts à déployer ou ajuster.'],
+['En production, les données d’entrée s’éloignent de celles d’entraînement. Quel service alerte ?',['SageMaker JumpStart','AWS Artifact','Amazon Macie','SageMaker Model Monitor'],3,'Model Monitor surveille la dérive des données et de la qualité.'],
+['Même texte en français et en anglais : pourquoi le français coûte-t-il plus ?',['Bedrock facture selon la langue','Il se découpe en plus de tokens','Ses embeddings sont plus gros','La température est plus haute'],1,'On paie au token, et le français produit plus de tokens.'],
+['Quelle architecture, fondée sur l’attention, porte les LLM modernes ?',['Transformer','Réseau convolutif (CNN)','Forêt aléatoire','k-means'],0,'L’attention permet à chaque token de regarder tout le contexte.'],
+['Quel type de modèle génère une image en retirant du bruit pas à pas ?',['Régression logistique','Modèle de diffusion','Arbre de décision','Modèle n-gramme'],1,'La diffusion part du bruit et le nettoie étape par étape.'],
+['Savoir si deux phrases ont le même sens, même avec des mots différents ?',['Compter les mots communs','Comparer leur longueur','Comparer leurs embeddings (cosinus)','Augmenter la température'],2,'Sens proche = vecteurs proches.'],
+['Atelier de brainstorming : on veut des idées variées et surprenantes. Réglage ?',['Température à 0','Max tokens très bas','Stop sequence courte','Température haute'],3,'Température haute = plus de diversité, plus de risque.'],
+['Sans RAG, pourquoi un LLM ignore-t-il l’actualité du mois dernier ?',['Fenêtre de contexte trop petite','Connaissances figées à l’entraînement','Température trop basse','Guardrails trop stricts'],1,'Un modèle ne sait que ce qu’il a vu à l’entraînement.'],
+['Même prompt, deux réponses différentes. Cause la plus probable ?',['Panne réseau','Génération probabiliste (échantillonnage)','Chiffrement KMS','Expiration du cache IAM'],1,'Un LLM tire chaque token au sort parmi les plus probables.'],
+['Que signifie un modèle multimodal ?',['Il traite texte, images, audio ou vidéo','Il tourne dans plusieurs régions','Il combine plusieurs GPU','Il parle plusieurs langues'],0,'Multimodal = plusieurs types de données en entrée ou en sortie.'],
+['En on-demand, qu’est-ce qui fait monter la facture Bedrock ?',['Nombre d’utilisateurs IAM','Nombre de régions activées','Tokens d’entrée et de sortie','Taille du bucket de logs'],2,'Facture = tokens entrée + tokens sortie, chacun à son prix.'],
+['Principal avantage d’un modèle de fondation pour un POC ?',['Des réponses toujours exactes','Une explicabilité totale','Une seule base pour de nombreuses tâches','Aucune limite de coût'],2,'Un modèle de fondation s’adapte par le prompt, sans réentraîner.'],
+['Dans quel cas l’IA générative est-elle un mauvais choix ?',['Résumé de tickets support','Calcul réglementaire exact et reproductible','Brouillon d’e-mails','FAQ conversationnelle'],1,'Besoin d’exactitude garantie : une règle ou du code fait mieux.'],
+['Mettre 3 exemples entrée/sortie dans le prompt pour imposer un format ?',['Few-shot prompting','Zero-shot prompting','Fine-tuning','Continued pre-training'],0,'Quelques exemples dans le prompt suffisent souvent à imposer le format.'],
+['Problème logique en plusieurs étapes : améliorer le raisonnement par le prompt ?',['Réduire max tokens','Augmenter top-p','Chain-of-thought','Supprimer le prompt système'],2,'Raisonner étape par étape réduit les erreurs de logique.'],
+['Comparer des résumés générés à des résumés écrits par des humains ?',['RMSE','AUC-ROC','ROUGE','Taux de clics'],2,'ROUGE mesure le recouvrement avec le résumé de référence.'],
+['Évaluer la qualité d’une traduction automatique face à une référence ?',['Rappel','MAE','Matrice de confusion','BLEU'],3,'BLEU : la métrique historique de la traduction automatique.'],
+['Métrique qui juge le sens via embeddings, pas les mots exacts ?',['BERTScore','BLEU','ROUGE-1','Accuracy'],0,'BERTScore compare le sens, même reformulé.'],
+['Comparer deux modèles sur ton et utilité, à grande échelle, sans humains ?',['Batch inference seule','Guardrails','Métriques CloudWatch','LLM-as-a-judge'],3,'Un modèle juge note les réponses selon tes critères.'],
+['Imposer au modèle un rôle et un ton constants sur toute la conversation ?',['Prompt système','Température à 1','Stop sequence','Top-k élevé'],0,'Le prompt système cadre rôle, ton et règles pour toute la session.'],
+['Chatbot FAQ simple, fort volume, faible latence. Choix de modèle ?',['Le plus gros modèle disponible','Un modèle fine-tuné d’office','Le plus petit modèle suffisant','Provisioned Throughput sur 6 mois'],2,'Le bon modèle est le plus petit qui atteint ta métrique.'],
+['RAG managé : obtenir la réponse avec les citations des sources ?',['RetrieveAndGenerate (Knowledge Bases)','InvokeModel seul','Batch inference','CreateModelCustomizationJob'],0,'RetrieveAndGenerate génère la réponse et cite les passages utilisés.'],
+['2 000 paires question/réponse étiquetées pour adopter le ton de la marque ?',['Fine-tuning supervisé','RAG','Prompt caching','Reranking'],0,'Données étiquetées pour changer le style : fine-tuning supervisé.'],
+['Des Go de textes juridiques non étiquetés pour maîtriser le vocabulaire du domaine ?',['Fine-tuning supervisé','Few-shot','Guardrails','Continued pre-training'],3,'Texte brut non étiqueté : on poursuit le pré-entraînement.'],
+['Un assistant doit réserver une salle via une API interne. Capacité clé ?',['Embeddings','Tool use (appel de fonctions)','Température basse','Continued pre-training'],1,'Le modèle demande l’outil, ton code l’exécute.'],
+['Un agent doit se souvenir des préférences d’un utilisateur d’une session à l’autre ?',['AgentCore Memory','AgentCore Browser','Prompt caching','Guardrails'],0,'Memory garde le contexte court et long terme des utilisateurs.'],
+['Mesurer les biais d’un dataset et expliquer les prédictions d’un modèle ?',['Amazon Macie','SageMaker Ground Truth','SageMaker Clarify','AWS Config'],2,'Clarify : détection de biais et explicabilité (SHAP).'],
+['Faire relire par des humains les prédictions à faible confiance ?',['Amazon Comprehend','AWS Audit Manager','Amazon Inspector','Amazon Augmented AI (A2I)'],3,'A2I insère une revue humaine quand la confiance est basse.'],
+['Documenter usage prévu, limites et résultats d’évaluation d’un modèle ?',['SageMaker Model Registry','AWS CloudTrail','AWS Artifact','SageMaker Model Cards'],3,'Model Cards = la carte d’identité responsable du modèle.'],
+['Une banque doit justifier chaque refus de crédit. Propriété prioritaire ?',['Créativité','Fenêtre de contexte','Explicabilité','Faible latence'],2,'Décision qui touche une personne : il faut pouvoir dire pourquoi.'],
+['Dataset de recrutement à 90 % masculin. Risque principal ?',['Surapprentissage','Hallucination','Biais et iniquité','Latence élevée'],2,'Données déséquilibrées, décisions déséquilibrées.'],
+['Où lire l’usage prévu et les limites d’un service IA d’AWS ?',['AWS Trusted Advisor','AWS AI Service Cards','Service Quotas','AWS Health Dashboard'],1,'AWS publie des AI Service Cards : usages, limites, bonnes pratiques.'],
+['Un client craint que ses prompts entraînent les modèles. Réponse ?',['Il faut activer un Guardrail','Bedrock n’utilise pas ses données pour entraîner','Il faut désactiver CloudTrail','Il faut un compte dédié au fournisseur'],1,'Tes prompts ne servent pas à entraîner ni aux fournisseurs.'],
+['Appeler Bedrock depuis un VPC privé, sans passer par Internet ?',['NAT Gateway publique','Amazon CloudFront','Internet Gateway','VPC endpoint (AWS PrivateLink)'],3,'PrivateLink garde le trafic sur le réseau AWS.'],
+['Auditer quel rôle IAM a appelé quel modèle, et quand ?',['Amazon Macie','AWS CloudTrail','AWS Artifact','Amazon Inspector'],1,'CloudTrail journalise chaque appel d’API : qui, quoi, quand.'],
+['Un auditeur exige les rapports SOC et ISO d’AWS. Où les télécharger ?',['AWS CloudTrail','AWS Config','Amazon Macie','AWS Artifact'],3,'Artifact fournit les rapports de conformité d’AWS à la demande.'],
+['Limiter une équipe à un seul modèle de fondation précis ?',['Un Guardrail dédié','Politique IAM sur l’ARN du modèle','Une clé KMS','Un security group'],1,'IAM décide qui peut invoquer quel modèle.'],
+['Chiffrer un modèle personnalisé et ses données avec sa propre clé ?',['Clé SSH','Secrets Manager','Clé KMS gérée par le client','Certificat ACM'],2,'Clé KMS client : tu contrôles l’accès et la rotation.']
+];
+
+Q.fde=[
+['Le RAG d’un industriel restitue mal les tableaux de ses manuels PDF. Premier levier ?',['Augmenter la température','Passer au fine-tuning','Activer un parser FM ou Bedrock Data Automation','Réduire le nombre de résultats'],2,'Mauvais parsing, mauvais RAG : soigne l’ingestion avant le modèle.'],
+['Les chunks retrouvés sont précis mais trop courts pour répondre. Quelle stratégie de découpage ?',['Découpage hiérarchique parent/enfant','Aucun découpage','Chunks de 20 tokens','Recherche par mots-clés seule'],0,'Cherche petit, renvoie grand : l’enfant trouve, le parent explique.'],
+['Des contrats sans structure fixe changent de sujet au fil du texte. Comment couper selon le sens ?',['Découpage fixe de 300 tokens','Aucun découpage','Découpage par nombre de caractères','Découpage sémantique'],3,'Le sémantique coupe là où le sens change, au prix d’appels modèle.'],
+['Une Knowledge Base SaaS sert plusieurs clients. Comment garantir qu’un client ne voit pas les documents d’un autre ?',['Un prompt système qui l’interdit','Filtre de métadonnées tenant imposé côté serveur','Température à 0','Un reranker'],1,'L’isolation se code dans le filtre, jamais dans le prompt.'],
+['Tu remplaces le modèle d’embedding d’une Knowledge Base en production. Que faire ?',['Rien, les vecteurs restent compatibles','Réindexer seulement les nouveaux documents','Ré-ingérer tout le corpus dans un nouvel index','Changer seulement la métrique de distance'],2,'Nouveau modèle d’embedding, nouvel espace vectoriel : on réindexe tout.'],
+['Le bon passage sort en 8e position alors que tu n’envoies que 5 chunks au modèle. Solution ?',['Récupérer plus large puis reranker','Augmenter max_tokens','Passer en Batch','Raccourcir le prompt système'],0,'Ratisse large, puis laisse le reranker remettre le meilleur en tête.'],
+['Les managers veulent interroger en langage naturel les ventes stockées dans Redshift. Quelle approche ?',['Exporter en PDF et vectoriser','Fine-tuner un modèle sur les tables','Agrandir la fenêtre de contexte','Knowledge Base sur données structurées (texte vers SQL)'],3,'Des chiffres se requêtent en SQL, ils ne se vectorisent pas.'],
+['50 millions de vecteurs, quelques requêtes par heure, budget serré. Quel vector store ?',['OpenSearch Serverless avec réplicas','Amazon S3 Vectors','Provisioned Throughput','ElastiCache'],1,'Beaucoup de vecteurs, peu de requêtes : S3 Vectors écrase la facture.'],
+['Question type : quels produits rappelés utilisent un composant du fournisseur X ? Le RAG vectoriel échoue.',['Chunks plus grands','Température plus haute','GraphRAG avec Neptune Analytics','Recherche par mots-clés seule'],2,'Quand la réponse est dans les liens, il faut un graphe.'],
+['Comparer la politique 2025 et la politique 2026 donne un rappel faible. Quelle option de la KB activer ?',['Décomposition de la requête en sous-questions','numberOfResults à 1','Supprimer le chevauchement','Tier Flex'],0,'Une question double se cherche en deux requêtes simples.'],
+['Le client veut que l’assistant adopte le ton maison. Que tester en premier ?',['Continued pre-training','Fine-tuning complet','Distillation','Prompt système et exemples few-shot'],3,'Le levier le moins cher d’abord : prompt, puis RAG, puis entraînement.'],
+['Classification de tickets à fort volume avec faible latence. Quel modèle choisir ?',['Le plus gros modèle disponible','Le plus petit qui réussit ton éval','Un modèle de génération d’images','Le premier du classement public'],1,'Le bon modèle est le plus petit qui atteint ta métrique.'],
+['Les documents S3 changent chaque nuit mais l’assistant cite d’anciennes versions. Correctif ?',['Recréer la Knowledge Base chaque jour','Augmenter la température','Planifier un job d’ingestion (sync incrémentale)','Fine-tuner chaque semaine'],2,'La KB ne voit S3 qu’après sync : planifie l’ingestion.'],
+['Le client exige le numéro de page dans chaque citation. Quel choix de découpage l’empêche ?',['Découpage fixe','Aucun découpage','Découpage hiérarchique','Découpage sémantique'],1,'Sans découpage, adieu le numéro de page dans les citations.'],
+['Avec Titan Text Embeddings V2, comment réduire fortement le stockage des vecteurs ?',['Passer en Batch','Augmenter le chevauchement','Supprimer les métadonnées','Dimensions 256 au lieu de 1024'],3,'Moins de dimensions, moins de stockage, un peu moins de précision.'],
+['Le client veut rechercher dans ses vidéos de formation par leur contenu. Quel embedding ?',['Nova Multimodal Embeddings','Titan Text Embeddings seul','Amazon Polly','Un modèle à température élevée'],0,'Un embedding multimodal met texte, image et vidéo dans le même espace.'],
+['Des dossiers RH contiennent des données personnelles à ne jamais indexer. Que faire ?',['Demander au modèle de les ignorer','Augmenter le top-k','Masquer les PII avant ingestion (Lambda, Comprehend)','Chiffrer le prompt système'],2,'Une PII indexée ressortira un jour : nettoie à l’entrée.'],
+['Le client veut un RAG sur dix ans de SharePoint, tout d’un coup. Ta réponse de FDE ?',['Tout ingérer dès la semaine 1','Cibler un cas d’usage et ses vraies questions','Choisir d’abord le vector store','Fine-tuner sur SharePoint'],1,'Un petit périmètre bien mesuré bat un grand lac de données.'],
+['Converse renvoie stopReason tool_use. Que doit faire ta Lambda ?',['Relancer la même requête','Augmenter max_tokens','Ignorer et afficher le texte','Exécuter l’outil puis renvoyer un toolResult'],3,'Le modèle demande, ton code exécute, le résultat repart au modèle.'],
+['Tu veux que le modèle réponde toujours via un outil au schéma JSON précis. Quel réglage ?',['toolChoice ciblant cet outil','Température à 1','Un prompt en majuscules','stopSequences vides'],0,'toolChoice force l’appel : la structure ne dépend plus du hasard.'],
+['Chat web : les utilisateurs attendent 8 secondes avant de voir un mot. Que faire ?',['Batch inference','ConverseStream et réponse streamée au client','Provisioned Throughput obligatoire','Augmenter le timeout Lambda'],1,'Le streaming ne raccourcit pas la réponse, il raccourcit l’attente perçue.'],
+['Extraire une facture, la valider, puis approbation humaine au-delà de 10 k€. Quelle architecture ?',['Un agent autonome sans contrôle','Un seul gros prompt','Step Functions avec Bedrock et callback humain','Une boucle while dans une Lambda'],2,'Processus connu : orchestre-le. Chemin inconnu : laisse l’agent choisir.'],
+['Step Functions appelle Bedrock sur 100 000 documents et reçoit des 429. Correctif ?',['Distributed Map avec MaxConcurrency limité','Map inline sans limite','Une seule Lambda séquentielle','Un agent par document'],0,'Parallélise, mais plafonne la concurrence sous tes quotas Bedrock.'],
+['Décembre 2026, nouveau projet d’agent pour un client. Quelle pile choisir ?',['Bedrock Agents Classic','Amazon Lex V1','SageMaker JumpStart seul','Strands Agents déployé sur AgentCore Runtime'],3,'Agents Classic en maintenance : nouveau projet, cap sur AgentCore.'],
+['Le client a 40 API REST et Lambdas internes à exposer aux agents sans réécriture. Quelle brique ?',['AgentCore Memory','AgentCore Gateway','AgentCore Browser','Bedrock Flows'],1,'Gateway transforme tes API et Lambdas en outils MCP, sans réécrire.'],
+['L’agent doit se souvenir des préférences d’un client d’une session à l’autre. Quelle brique ?',['Une fenêtre de contexte plus grande','Une variable globale dans la Lambda','AgentCore Memory, stratégie préférences utilisateur','Un fichier dans /tmp'],2,'Le court terme suit la session ; le long terme retient la personne.'],
+['L’agent doit créer des opportunités Salesforce au nom de l’utilisateur connecté. Quelle brique ?',['AgentCore Identity','Une clé API en dur','AgentCore Code Interpreter','Un rôle IAM admin partagé'],0,'L’agent agit avec les jetons de l’utilisateur, jamais une clé partagée.'],
+['L’agent doit calculer des statistiques exactes sur un CSV de 50 000 lignes. Quelle brique ?',['Le modèle calcule de tête','Température à 0','AgentCore Browser','AgentCore Code Interpreter'],3,'Un LLM raisonne, un sandbox calcule : délègue les maths au code.'],
+['L’agent doit remplir un formulaire sur un portail fournisseur sans API. Quelle brique ?',['AgentCore Gateway','AgentCore Browser','Bedrock Batch','Knowledge Base'],1,'Pas d’API ? Le Browser managé clique à la place de l’humain.'],
+['L’équipe métier veut ajuster les prompts sans redéployer les Lambdas, avec historique. Solution ?',['Prompts en dur dans le code','Variables d’environnement Lambda','Bedrock Prompt Management avec versions','Un document partagé'],2,'Prompt versionné hors du code : on change, on teste, on revient.'],
+['Tu appelles Converse avec l’ARN d’un prompt géré. Où passer les valeurs de ses variables ?',['promptVariables','additionalModelRequestFields','requestMetadata','guardrailConfig'],0,'ARN du prompt en modelId, valeurs dans promptVariables : rien en dur.'],
+['L’équipe métier veut chaîner visuellement prompt, Knowledge Base et Lambda dans Bedrock, avec alias. Quoi ?',['AgentCore Runtime','SageMaker Pipelines','AWS Glue','Bedrock Flows'],3,'Flows : une chaîne visuelle de prompts, KB et Lambda, versionnée par alias.'],
+['Avec Strands, un agent superviseur doit déléguer à des agents spécialisés. Quel motif ?',['Un seul prompt géant','Agents-as-tools avec un orchestrateur','Batch inference','Un fine-tuning par agent'],1,'Chaque spécialiste devient un outil que l’orchestrateur appelle.'],
+['Quelle politique IAM pour la Lambda qui appelle un seul modèle Bedrock ?',['InvokeModel limité aux ARN des modèles utilisés','bedrock:* sur toutes les ressources','AdministratorAccess temporaire','Des clés d’accès dans le code'],0,'Moindre privilège : l’action précise, sur le modèle précis.'],
+['Une banque refuse que les prompts de sa Lambda en VPC passent par internet. Solution ?',['Une NAT Gateway','Une Internet Gateway publique','Endpoint VPC d’interface bedrock-runtime (PrivateLink)','Un VPN client'],2,'PrivateLink garde tes prompts sur le réseau AWS, loin d’internet.'],
+['Les données doivent rester en Europe mais il faut plus de débit. Quel choix ?',['Profil d’inférence Global','Profil d’inférence géographique EU','Basculer sur us-east-1','Désactiver le logging'],1,'Débit en plus, frontière gardée : profil Geo, pas Global.'],
+['Ton agent lit des e-mails externes et peut déclencher des virements. Meilleure défense contre l’injection indirecte ?',['Un prompt système plus ferme','Température à 0','Un modèle plus gros','Outils restreints et validation humaine des actions'],3,'Suppose l’injection réussie : limite ce que l’agent peut casser.'],
+['Avec InvokeModel, le filtre d’attaques de prompt de Guardrails ne détecte jamais rien. Cause probable ?',['Entrée utilisateur non balisée par les tags Guardrails','Température trop haute','Modèle incompatible avec Converse','Logging désactivé'],0,'Sans tags, Guardrails ne sait pas quel texte vient de l’utilisateur.'],
+['Les réponses citent parfois des numéros de carte ; la réponse doit rester utile. Quel réglage Guardrails ?',['Filtre de contenu violence','Sujet refusé','Filtre PII en mode masquage','Bloquer toute la réponse'],2,'Masquer garde l’utilité ; bloquer ne garde que la sécurité.'],
+['Le RSSI veut qu’aucun appel Bedrock ne parte sans le guardrail officiel. Comment l’imposer ?',['Une consigne dans le wiki','Clé de condition IAM bedrock:GuardrailIdentifier','Un tag sur la Lambda','CloudTrail seul'],1,'IAM refuse l’appel sans guardrail : la sécurité ne dépend plus de la discipline.'],
+['L’auditeur veut le texte exact des prompts et des réponses. Que faut-il activer ?',['CloudTrail seul','VPC Flow Logs','AWS Config','Model invocation logging de Bedrock'],3,'CloudTrail dit qui a appelé ; l’invocation logging dit ce qui a été dit.'],
+['Un agent ne doit jamais rembourser plus de 500 € sans manager, quoi qu’on lui dise. Quoi utiliser ?',['AgentCore Policy appliquée au Gateway','Une phrase dans le prompt système','Un filtre de mots Guardrails','Un modèle plus récent'],0,'La Policy s’applique hors du modèle : aucun prompt ne la contourne.'],
+['Un assureur veut prouver que chaque réponse respecte ses règles d’éligibilité écrites. Quelle fonction ?',['Contextual grounding seul','Filtre de mots','Automated Reasoning checks','Température basse'],2,'Règles métier en logique formelle : la réponse est prouvée, pas devinée.'],
+['Le DPO demande si Bedrock entraîne les modèles avec ses prompts. Ta réponse ?',['Oui, sauf opt-out','Non, ni entraînement ni partage avec les fournisseurs','Oui, pour les modèles tiers seulement','Seulement en Batch'],1,'Tes données restent tiennes : Bedrock ne les utilise pas pour entraîner.'],
+['Le client veut 100 000 résumés pour demain matin, personne n’attend en direct. Quel mode ?',['Provisioned Throughput','Tier Priority','Appels synchrones en boucle','Batch inference via S3'],3,'Personne n’attend ? Batch, et la facture fond de moitié.'],
+['Chaque appel renvoie le même manuel de 20 000 tokens en contexte. Comment réduire coût et latence ?',['Prompt caching avec cachePoint','Augmenter la température','Batch inference','max_tokens à 50'],0,'Ce qui se répète se met en cache, ce qui change vient après.'],
+['Aux heures de pointe, ThrottlingException en rafale. Quel correctif d’abord ?',['Relancer immédiatement en boucle','Passer à un modèle plus gros','Désactiver les Guardrails','Backoff exponentiel avec jitter et profil cross-region'],3,'Un 429 se gère : attendre plus longtemps, répartir plus large.'],
+['Questions faciles et difficiles mélangées, en anglais. Réduire le coût sans coder de routage ?',['Provisioned Throughput','Intelligent prompt routing','Batch inference','Augmenter top-p'],1,'Le routeur envoie le simple au petit modèle, le difficile au grand.'],
+['Ton SaaS doit refacturer la consommation Bedrock de chaque client. Comment l’attribuer ?',['Un compte AWS par requête','Répartir au prorata des utilisateurs','Application inference profiles tagués par client','Désactiver le logging'],2,'Un profil d’inférence tagué par client, et la facture se découpe seule.'],
+['Un assistant de support premium doit répondre au plus vite, même un peu plus cher. Quel tier ?',['Tier Priority','Tier Flex','Batch inference','Tier Standard avec max_tokens bas'],0,'Priority pour le temps critique, Flex pour ce qui peut attendre.'],
+['Les réponses font trois pages alors qu’un paragraphe suffit, et la facture grimpe. Levier ?',['Augmenter la température','Ajouter de longs exemples','Passer en profil Global','Limiter max_tokens et exiger la concision'],3,'Les tokens de sortie coûtent le plus : coupe la verbosité.'],
+['Quelle métrique d’éval RAG vérifie que la réponse s’appuie sur les passages récupérés ?',['Context coverage','Faithfulness','Refusal','Stereotyping'],1,'Faithfulness répond à une question : le modèle invente-t-il hors des sources ?'],
+['Le RAG répond faux. Comment savoir si c’est la recherche ou la génération ?',['Tester l’API Retrieve seule','Changer de modèle génératif','Augmenter max_tokens','Activer le streaming'],0,'Sépare recherche et génération : on répare ce qu’on a isolé.'],
+['ValidationException après avoir ajouté tout l’historique de conversation au prompt. Cause probable ?',['Quota de requêtes dépassé','Droits IAM manquants','Entrée hors contraintes, contexte trop long par exemple','Région indisponible'],2,'400 : ta requête est fausse. 429 : tu vas trop vite.'],
+['Nouveau modèle, AccessDeniedException, alors que le même code marche avec l’ancien. Où chercher ?',['Throttling du compte','Contexte trop long','Modèle trop lent','Politique IAM ou SCP qui bloque ce modèle'],3,'Erreur 403 : ce n’est pas le code, ce sont les permissions.'],
+['Ton LLM-as-a-judge favorise systématiquement les réponses longues. Que faire ?',['Lui faire confiance sans contrôle','Le calibrer sur un échantillon noté par des humains','Le noter avec le même modèle sans consigne','Supprimer le golden set'],1,'Un juge non calibré n’est qu’un autre modèle qui peut se tromper.'],
+['En production, ton agent choisit parfois le mauvais outil. Comment le détecter et le mesurer ?',['Traces AgentCore Observability et évaluations en ligne','Relire les logs à la main chaque mois','Augmenter la température','Retirer des outils au hasard'],0,'Trace chaque étape, note chaque session : l’erreur d’outil devient visible.'],
+['POC à 92 % sur le golden set, le client veut 100 % du trafic demain. Ta réponse de FDE ?',['Tout basculer demain','Promettre 100 % de précision','Déploiement progressif avec seuils de retour arrière','Repartir sur du fine-tuning'],2,'En prod, on avance par paliers mesurés, jamais d’un seul saut.'],
+];
+
+Q.cloud=[
+['VPC 10.0.0.0/16 : il faut 6 subnets de même taille, la plus grande possible. Quel masque ?',['/18','/20','/19','/21'],2,'6 subnets exigent 8 blocs : 2³ = 8, donc /16 + 3 = /19.'],
+['Plus grand bloc CIDR IPv4 autorisé pour un VPC AWS ?',['/16','/8','/12','/20'],0,'Un VPC va de /16 (65 536 adresses) à /28 (16 adresses).'],
+['Routes : 172.16.0.0/12 vers la VGW, 172.16.8.0/24 vers le TGW. Paquet pour 172.16.8.20 ?',['Part vers la Virtual Private Gateway','Il est rejeté','Il part vers les deux','Part vers le Transit Gateway'],3,'Le préfixe le plus long, donc le plus précis, gagne toujours.'],
+['Subnet avec route 0.0.0.0/0 vers l’IGW, mais l’instance n’atteint pas Internet. SG et NACL par défaut.',['La NACL par défaut bloque tout','Elle n’a ni IP publique ni Elastic IP','Il manque une NAT Gateway','Le SG bloque le sortant par défaut'],1,'Accès Internet direct = route vers l’IGW ET IP publique.'],
+['Instances privées vers S3, sans NAT et sans coût horaire d’endpoint ?',['NAT Gateway par AZ','VPC gateway endpoint S3','Internet Gateway','VPC peering avec S3'],1,'Gateway endpoints S3 et DynamoDB : gratuits, ajoutés à la table de routage.'],
+['Exposer une API privée à 200 VPC clients aux CIDR qui se chevauchent ?',['VPC peering avec chaque client','Transit Gateway partagé','IP publiques et allowlist','PrivateLink : endpoint service devant un NLB'],3,'PrivateLink expose un service, pas un réseau : chevauchements CIDR tolérés.'],
+['Router /api et /images vers deux groupes de cibles différents ?',['Application Load Balancer','Network Load Balancer','Gateway Load Balancer','Route 53 weighted'],0,'Lire le chemin de l’URL, c’est la couche 7 : l’ALB.'],
+['Un partenaire exige des IP fixes à mettre en allowlist, trafic TCP massif.',['Application Load Balancer','CloudFront','Network Load Balancer avec Elastic IP','Route 53 failover'],2,'NLB : couche 4, une IP statique par AZ.'],
+['Pourquoi baisser le TTL DNS plusieurs heures avant une migration d’IP ?',['Le DNS devient chiffré','Les requêtes DNS coûtent moins','Le cache navigateur est vidé','Les résolveurs adoptent vite la nouvelle IP'],3,'Baisse le TTL avant la bascule, pas pendant.'],
+['En TLS, qu’est-ce qui prouve que tu parles au bon serveur ?',['Le chiffrement symétrique AES','L’utilisation du port 443','Son certificat signé par une CA de confiance','L’échange de clés Diffie-Hellman'],2,'Le chiffrement cache les données, le certificat prouve l’identité.'],
+['Site statique dans eu-west-3, lent pour les utilisateurs d’Asie.',['Instances plus grosses','CloudFront devant le bucket S3','Déploiement Multi-AZ','NAT Gateway supplémentaire'],1,'Un CDN rapproche le contenu de l’utilisateur, sans grossir l’origine.'],
+['Combien de tunnels IPsec fournit une connexion Site-to-Site VPN AWS ?',['2','1','4','Un par AZ'],0,'Deux tunnels, deux endpoints : configure les deux pour la haute dispo.'],
+['VPN Site-to-Site en routage dynamique : quel protocole échange les routes ?',['OSPF','RIP','BGP','ICMP'],2,'BGP annonce les préfixes et bascule seul d’un tunnel à l’autre.'],
+['Instance IPv6 dans un subnet dont la route ::/0 pointe vers l’IGW. Elle est…',['Joignable si le SG l’autorise','Jamais joignable de l’extérieur','Joignable seulement via NAT','Privée par défaut'],0,'En IPv6 il n’y a pas de NAT : c’est le SG qui protège.'],
+['Derrière un ALB, l’appli voit l’IP de l’ALB. Où lire l’IP du client ?',['En-tête Host','VPC Flow Logs uniquement','Le champ SNI TLS','En-tête X-Forwarded-For'],3,'L’ALB termine la connexion : l’IP client voyage dans X-Forwarded-For.'],
+['Timeout réseau sur un POST de paiement, le client réessaie. Éviter le double débit ?',['Augmenter le timeout','Clé d’idempotence fournie par le client','Interdire tout retry','Plus de mémoire pour la Lambda'],1,'Même clé, même résultat : le retry devient sans danger.'],
+['Une dépendance lente sature tous les threads et tout le service tombe.',['Saga avec compensation','Bulkhead : pools séparés par dépendance','CQRS','Sharding de la base'],1,'Cloisons étanches : une voie d’eau ne coule pas tout le navire.'],
+['Un seul client de l’API publique sature le backend. Sur API Gateway ?',['Plus de concurrence Lambda','Déploiement Multi-AZ','Clé d’idempotence','Usage plan avec throttling par clé API'],3,'Le rate limiting protège tout le monde d’un seul client bruyant.'],
+['Pics de commandes 10x supérieurs à ce que le traitement absorbe.',['File SQS entre producteur et consommateur','Appel synchrone direct','Instance plus grosse unique','DNS round robin'],0,'La file absorbe le pic, le consommateur avance à son rythme.'],
+['La file grossit sans fin, les consommateurs sont au maximum.',['Allonger la rétention indéfiniment','Désactiver les DLQ','Ralentir ou rejeter les producteurs','Réessayer plus vite'],2,'Back-pressure : freiner l’entrée plutôt que noyer la sortie.'],
+['Ordre strict par client et aucun doublon à l’envoi ?',['SQS standard','SNS standard','SQS standard + long polling','SQS FIFO avec MessageGroupId'],3,'FIFO : ordre par groupe, déduplication sur 5 minutes.'],
+['Un message fait échouer le consommateur à chaque lecture et revient sans cesse.',['Visibility timeout infini','Supprimer et recréer la file','Dead-letter queue avec maxReceiveCount','Passer en long polling'],2,'La DLQ isole le message poison pour l’analyser à froid.'],
+['Traitement de 2 minutes, visibility timeout de 30 s : doublons fréquents. Cause ?',['Long polling activé','Visibility timeout trop court','Absence de DLQ','File FIFO mal nommée'],1,'Visibility timeout plus long que le traitement, sinon le message réapparaît.'],
+['Migrer un gros monolithe vers des microservices sans grand soir ?',['Strangler fig, route par route','Réécriture complète d’un coup','Two-phase commit','Base partagée par tous'],0,'On étrangle le monolithe fonction par fonction, en production.'],
+['Application 12-factor : où vit la configuration (URL de base, flags) ?',['En dur dans le code','Dans l’image conteneur','Dans l’environnement, hors du code','Dans un fichier commité'],2,'Un seul build pour tous les environnements : seule la config change.'],
+['Cache-aside : les clients lisent d’anciennes valeurs après une mise à jour.',['Invalider la clé à l’écriture et poser un TTL','Ne jamais faire expirer le cache','Ajouter des nœuds de cache','Passer le cache en Multi-AZ'],0,'Un cache sans TTL ni invalidation finit toujours par mentir.'],
+['Une commande créée doit prévenir 5 services, sans couplage.',['5 appels HTTP synchrones','Une table partagée interrogée','Un cron chaque minute','Événement publié sur EventBridge ou SNS'],3,'Publier un événement : l’émetteur ignore qui écoute.'],
+['Équipe de 4 développeurs, MVP à livrer en 3 mois.',['30 microservices','Monolithe modulaire','Service mesh dès le départ','Un compte AWS par service'],1,'Les microservices résolvent un problème d’organisation, pas de code.'],
+['ASG sur 3 AZ. Pour survivre à la perte d’une AZ sans attendre le scaling ?',['Tout mettre dans une seule AZ','Prévoir assez de capacité sur 2 AZ','Compter sur le scaling réactif','Utiliser uniquement du Spot'],1,'Statiquement stable : encaisser la panne sans rien lancer.'],
+['5 couches de services réessaient chacune 3 fois. Risque en cas de panne ?',['Aucun, c’est plus résilient','Latence divisée par trois','Doublons impossibles','Charge multipliée jusqu’à 243 fois'],3,'Les retries se multiplient : réessaie à une seule couche.'],
+['Dans une transaction, relire une ligne donne une autre valeur, commitée entre-temps.',['Lecture non répétable','Lecture sale','Lecture fantôme','Deadlock'],0,'Non répétable : même ligne, deux valeurs dans une transaction.'],
+['Le D de ACID garantit…',['La distribution sur plusieurs nœuds','La déduplication des lignes','Qu’un commit survit à une panne','Une disponibilité permanente'],2,'Durabilité : commit validé, donnée conservée même après crash.'],
+['DynamoDB : clé de partition = date du jour, une partition chauffe.',['Plus de RCU provisionnées','Un GSI sur la date','Des Scan parallèles','Clé à forte cardinalité ou suffixe aléatoire'],3,'Une clé de partition doit étaler la charge, pas la concentrer.'],
+['RDS : décharger les requêtes de reporting de l’instance principale ?',['Standby Multi-AZ instance classique','Snapshot horaire','Read replica','Plus de stockage gp3'],2,'Multi-AZ sert la disponibilité, les read replicas servent la lecture.'],
+['Principal risque d’une réplication asynchrone lors d’un basculement ?',['Écritures plus lentes','Perdre les dernières écritures','Impossible entre régions','Plus aucune lecture possible'],1,'Asynchrone = rapide, mais le retard de réplication donne un RPO non nul.'],
+['Athena lit 3 colonnes sur 200 dans S3 : réduire le coût par requête ?',['Parquet partitionné','CSV compressé en gzip','JSON une ligne par objet','Un seul gros fichier CSV'],0,'Colonnaire et partitionné : Athena scanne moins, tu paies moins.'],
+['SELECT par email sur 50 millions de lignes : 8 secondes.',['Plus de vCPU','Une read replica','Index sur la colonne email','Une instance Multi-AZ'],2,'Sans index, la base lit toute la table pour trouver une ligne.'],
+['Sauvegardes S3 que même un admin compromis ne peut effacer ?',['Object Lock en mode compliance','Versioning seul','Lifecycle vers Glacier','Chiffrement SSE-KMS'],0,'Mode compliance : personne, même root, ne supprime avant l’échéance.'],
+['Restaurer une base RDS à 14 h 37 hier, après une suppression erronée ?',['Snapshot manuel de minuit','Promouvoir une read replica','Basculer le Multi-AZ','Point-in-time recovery'],3,'Backups automatiques + journaux de transactions = restauration à la seconde.'],
+['DynamoDB global table en mode éventuellement cohérent : écritures concurrentes sur un item.',['Erreur renvoyée aux deux','Le dernier écrivain gagne','Fusion des attributs','Verrou global entre régions'],1,'Mode MREC : last writer wins, choisis une région d’écriture si besoin.'],
+['SLO de 99,9 % sur 30 jours : budget d’erreur ?',['Environ 4 heures','Environ 43 minutes','Environ 8 heures','Environ 4 minutes'],1,'99,9 % sur 30 jours = 43 minutes d’indisponibilité tolérée.'],
+['L’engagement contractuel de disponibilité, avec pénalités, s’appelle…',['SLO','SLI','MTTR','SLA'],3,'SLI mesure, SLO vise, SLA engage avec pénalités.'],
+['Une requête lente traverse 6 microservices. Quel signal trouve le maillon lent ?',['Traces distribuées','Métriques CPU','Logs d’un seul service','Alarme de facturation'],0,'La trace suit une requête de bout en bout, saut par saut.'],
+['Kubernetes : un pod reçoit du trafic avant d’avoir chargé son cache.',['Liveness probe','HorizontalPodAutoscaler','Readiness probe','ConfigMap'],2,'Readiness retire du trafic, liveness redémarre le conteneur.'],
+['Mot de passe de base avec rotation automatique et chiffrement ?',['Variable d’environnement en clair','Fichier dans le dépôt Git','Tag sur l’instance','AWS Secrets Manager'],3,'Secrets Manager stocke, chiffre et fait tourner les secrets.'],
+['Une faille SSRF permet d’appeler 169.254.169.254 depuis EC2. Parade AWS ?',['Ouvrir le port 80','Clés IAM sur l’instance','Imposer IMDSv2','Supprimer le Security Group'],2,'IMDSv2 exige un jeton obtenu par PUT : le SSRF basique échoue.'],
+['Voir ce qu’une mise à jour CloudFormation va remplacer avant de l’appliquer ?',['Drift detection','Change set','Stack policy','StackSets'],1,'Le change set montre ce qui sera remplacé, avant la casse.'],
+['En prod, quelle référence d’image conteneur garantit la même image partout ?',['Digest sha256 de l’image','Tag latest','Tag de la branche main','Nom de l’image seul'],0,'latest bouge, un digest désigne une seule image pour toujours.'],
+['Une Lambda doit seulement lire les objets d’un bucket. Policy ?',['s3:* sur *','AmazonS3FullAccess','s3:GetObject sur arn:aws:s3:::bucket/*','AdministratorAccess'],2,'Une action, une ressource : tout le reste est un risque gratuit.'],
+['OWASP : meilleure défense contre l’injection SQL ?',['Requêtes paramétrées','Échapper les quotes à la main','Un WAF seul','Chiffrer la base'],0,'Paramétrer sépare code et données : l’injection n’a plus de prise.']
+];
+
+for(const c in Q)D[c].quiz=D[c].quiz.concat(Q[c]);
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IV=[0,1,3,7,16,35];
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const CATS=Object.keys(D);
+const ITEMS={};
+for(const c of CATS){
+ D[c].sec.forEach(([s,ns])=>ns.forEach(([t,k,p,m])=>{const id='n|'+c+'|'+t;ITEMS[id]={id,type:'n',cat:c,sec:s,t,k,p,m,z:(P[c]||{})[t]||''}}));
+ D[c].quiz.forEach(([q,o,a,e])=>{const id='q|'+c+'|'+q.slice(0,70);ITEMS[id]={id,type:'q',cat:c,q,o,a,e}});
+}
+let st;try{st=JSON.parse(localStorage.getItem('rev-aws-qcm')||'null')}catch(e){}
+st=Object.assign({n:{},scope:'all',dur:10,goal:20,day:{d:0,done:0},streak:{n:0,last:0},exam:'',theme:'auto',sess:null},st||{});
+const save=()=>{try{localStorage.setItem('rev-aws-qcm',JSON.stringify(st))}catch(e){}};
+const scopeCats=()=>st.scope==='all'?CATS:[st.scope];
+const inScope=it=>scopeCats().includes(it.cat);
+const prog=id=>st.n[id];
+function dueList(){const d=today();return Object.values(ITEMS).filter(it=>inScope(it)&&prog(it.id)&&prog(it.id).due<=d)}
+function newList(){return Object.values(ITEMS).filter(it=>inScope(it)&&!prog(it.id))}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function touchDay(){const d=today();if(st.day.d!==d)st.day={d,done:0}}
+
+// ---------- session ----------
+function build(n,onlyFails){
+ const d=today();let pick=[];
+ if(onlyFails){pick=shuf(Object.values(ITEMS).filter(it=>inScope(it)&&prog(it.id)&&prog(it.id).b===1)).slice(0,n)}
+ else{
+  const due=dueList().sort((a,b)=>prog(a.id).b-prog(b.id).b||prog(a.id).due-prog(b.id).due);
+  pick=due.slice(0,n);
+  // interleave new items: notions first so the card teaches before a QCM tests
+  const fresh=shuf(newList());const nn=fresh.filter(x=>x.type==='n'),nq=fresh.filter(x=>x.type==='q');
+  const cap=Math.max(2,Math.ceil(n/2));let k=0;
+  while(pick.length<n&&k<cap&&(nn.length||nq.length)){pick.push((k%2===0&&nn.length)||!nq.length?nn.shift():nq.shift());k++}
+  if(pick.length<n){const rest=Object.values(ITEMS).filter(it=>inScope(it)&&prog(it.id)&&!pick.includes(it)).sort((a,b)=>prog(a.id).due-prog(b.id).due);pick=pick.concat(rest.slice(0,n-pick.length))}
+  if(pick.length<n)pick=pick.concat(newList().filter(x=>!pick.includes(x)).slice(0,n-pick.length));
+ }
+ // interleave: avoid 3 of the same section in a row
+ pick=shuf(pick);
+ for(let i=2;i<pick.length;i++){const s=x=>x.cat+(x.sec||'q');if(s(pick[i])===s(pick[i-1])&&s(pick[i])===s(pick[i-2])){const j=pick.findIndex((x,jj)=>jj>i&&s(x)!==s(pick[i]));if(j>0)[pick[i],pick[j]]=[pick[j],pick[i]]}}
+ st.sess={ids:pick.map(x=>x.id),i:0,req:{},ok:0,ko:0,miss:[],t:Date.now()};save();
+ cur=null;go('session');
+}
+let cur=null;
+function grade(id,r){ // r: 2=su,1=hésité,0=oublié
+ const d=today();touchDay();st.day.done++;
+ if(st.streak.last!==d){st.streak.n=st.streak.last===d-1?st.streak.n+1:1;st.streak.last=d}
+ const p=st.n[id]||{b:0,due:d,ok:0,ko:0};
+ if(r===2){p.b=Math.min(p.b+1,5);p.due=d+IV[p.b];p.ok++}
+ else if(r===1){p.b=Math.max(p.b,1);p.due=d+Math.max(1,Math.floor(IV[p.b]/2))}
+ else{p.b=1;p.due=d;p.ko++}
+ if(st.exam&&r>0){const left=Math.floor((new Date(st.exam+'T12:00').getTime()-new Date().getTime())/864e5);if(left>0)p.due=Math.min(p.due,d+Math.max(1,Math.floor(left/3)))}
+ st.n[id]=p;
+ const s=st.sess;
+ if(r===2)s.ok++;else{s.ko++;if(!s.miss.includes(id))s.miss.push(id)}
+ if(r===0&&!s.req[id]){s.req[id]=1;s.ids.splice(Math.min(s.i+4,s.ids.length),0,id)}
+ save();
+}
+
+// ---------- views ----------
+const ICON={
+rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+fic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>',
+pie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>',
+pro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V12M12 20V5M19 20v-6"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const TH={auto:['Auto','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>'],light:['Clair','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>'],dark:['Sombre','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>']};
+function applyTheme(){const r=document.documentElement;if(st.theme==='auto')r.removeAttribute('data-theme');else r.dataset.theme=st.theme;$('#theme').innerHTML=TH[st.theme][1];$('#theme').setAttribute('aria-label','Thème : '+TH[st.theme][0])}
+
+function tabs(active){
+ const T=[['reviser','Réviser',ICON.rev],['fiches','Fiches',ICON.fic],['pieges','Pièges',ICON.pie],['progres','Progrès',ICON.pro]];
+ return `<nav class="tabs" aria-label="Navigation">${T.map(([h,l,i])=>`<button data-go="${h}" ${h===active?'aria-current="page"':''}>${i}${l}</button>`).join('')}</nav>`;
+}
+function chips(){
+ return `<div class="chips" role="group" aria-label="Catégorie">${[['all','Tout']].concat(CATS.map(c=>[c,D[c].tab])).map(([c,l])=>`<button data-scope="${c}" aria-pressed="${st.scope===c}">${esc(l)}</button>`).join('')}</div>`;
+}
+function examLine(){
+ if(!st.exam)return '';const left=Math.ceil((new Date(st.exam+'T12:00').getTime()-Date.now())/864e5);if(left<0)return '';
+ const s=Object.values(ITEMS).filter(it=>it.cat==='saa');const m=s.filter(it=>prog(it.id)&&prog(it.id).b>=3).length;
+ return `<div class="exam">SAA-C03 dans ${left} j · prêt à ${Math.round(m/s.length*100)} %</div>`;
+}
+function home(){
+ touchDay();
+ const due=dueList().length,nw=newList().length,s=st.sess,resume=s&&s.i<s.ids.length&&Date.now()-s.t<12*36e5;
+ const fails=Object.values(ITEMS).filter(it=>inScope(it)&&prog(it.id)&&prog(it.id).b===1).length;
+ const traps=Object.values(ITEMS).filter(it=>inScope(it)&&it.p).length;
+ $('#app').className='';
+ $('#app').innerHTML=`${chips()}
+ <section class="hero"><div class="big">${due||Math.min(st.dur,nw)}</div><p>${due?(due>1?'questions à revoir':'question à revoir')+' · '+nw+' nouvelles en réserve':'nouvelles questions · rien à revoir'} · ~${Math.max(2,Math.round(st.dur*0.4))} min</p>
+ <div class="goal"><div class="l"><span>Aujourd’hui</span><span>${st.day.done}/${st.goal}</span></div><div class="track"><i style="width:${Math.min(100,st.day.done/st.goal*100)}%"></i></div></div>
+ ${examLine()}${st.streak.n>1&&st.streak.last>=today()-1?`<div class="exam">${st.streak.n} jours d’affilée</div>`:''}</section>
+ <div class="seg" role="group" aria-label="Longueur de session">${[[5,'5 questions'],[10,'10'],[20,'20']].map(([n,l])=>`<button data-dur="${n}" aria-pressed="${st.dur===n}">${l}</button>`).join('')}</div>
+ <div class="links">
+ <button data-go="pieges">Pièges d’examen<span>${traps}</span></button>
+ <button id="fails" ${fails?'':'disabled'}>Mes erreurs récentes<span>${fails}</span></button>
+ </div>`;
+ $('#bar').innerHTML=`<div style="margin-bottom:8px">${resume?`<button class="btn" id="newsess">Nouvelle</button><button class="btn pri" id="resume" style="flex:2">Reprendre · ${s.ids.length-s.i} restantes</button>`:`<button class="btn pri" id="start">Commencer</button>`}</div>${tabs('reviser')}`;
+}
+function opts3(it){
+ if(it.type==='q'){const w=shuf(it.o.map((t,i)=>i).filter(i=>i!==it.a)).slice(0,2);return shuf([{t:it.o[it.a],ok:true}].concat(w.map(i=>({t:it.o[i],ok:false}))))}
+ const same=Object.values(ITEMS).filter(x=>x.type==='n'&&x.id!==it.id&&x.cat===it.cat);
+ let pool=same.filter(x=>x.sec===it.sec);if(pool.length<2)pool=same;
+ const w=shuf(pool).slice(0,2);
+ return shuf([{t:it.t,ok:true}].concat(w.map(x=>({t:x.t,ok:false}))));
+}
+function mask(k,t){const e=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return k.replace(new RegExp(e,'gi'),'___')}
+function session(){
+ const s=st.sess;
+ if(!s){go('reviser');return}
+ $('#app').className='s';
+ if(s.i>=s.ids.length){endView();return}
+ const it=ITEMS[s.ids[s.i]];
+ if(!it){s.i++;save();session();return}
+ if(!cur||cur.id!==it.id||cur.at!==s.i)cur={id:it.id,at:s.i,pick:null,opts:opts3(it)};
+ const done=cur.pick!=null,good=done&&cur.opts[cur.pick].ok;
+ const head=`<div class="top"><button class="ib" id="quit" aria-label="Quitter et sauvegarder">${ICON.x}</button><div class="seg2"><i style="width:${s.i/s.ids.length*100}%"></i></div><small>${s.i+1}/${s.ids.length}</small></div>
+ <div class="meta">${esc(D[it.cat].tab)} · ${esc(it.sec||'Cas pratique')}${prog(it.id)?'':'<span class="new">Nouveau</span>'}</div>`;
+ const q=it.type==='n'?`<p class="h" style="color:var(--mut);font-size:15px;margin:0 0 6px">De quelle notion s’agit-il ?</p><p class="q">${esc(mask(it.k,it.t))}</p>`:`<p class="q">${esc(it.q)}</p>`;
+ const ex=!done?'':it.type==='n'?`<div class="exp" aria-live="polite"><b>${good?'Exact.':'Raté.'}</b> C’était <b style="display:inline">${esc(it.t)}</b>.${it.z?`<div class="punch">${esc(it.z)}</div>`:''}${it.p?`<div class="trap"><b>Piège</b>${esc(it.p)}</div>`:''}${it.m?`<div class="memo"><b>Mémo</b>${esc(it.m)}</div>`:''}</div>`
+  :`<div class="exp" aria-live="polite"><b>${good?'Exact.':'Raté.'}</b> C’était « ${esc(it.o[it.a])} ».<div class="punch">${esc(it.e)}</div></div>`;
+ $('#app').innerHTML=head+q+`<div class="opts${done?' done':''}">${cur.opts.map((o,i)=>{let c='',m='';if(done){if(o.ok){c='ok';m='✓ Bonne réponse'}else if(i===cur.pick){c='ko';m='✗ Ta réponse'}}return `<button data-o="${i}" class="${c}" ${done?'aria-disabled="true"':''}><span>${esc(o.t)}</span>${m?`<em>${m}</em>`:''}</button>`}).join('')}</div>${ex}`;
+ $('#bar').innerHTML=`<div>${done?`<button class="btn dark" id="next">Continuer</button>`:`<button class="btn" disabled style="color:var(--mut)">Touche une des 3 réponses</button>`}</div>`;
+ try{window.scrollTo(0,0)}catch(x){}
+}
+function endView(){
+ const s=st.sess,tot=s.ok+s.ko;
+ $('#app').innerHTML=`<div class="end"><div class="big"><span>${s.ok}/${tot}</span></div><p>${tot} faites · ${s.ok} justes · ${s.miss.length} reviennent bientôt</p></div>
+ ${s.miss.length?`<h2>À relire maintenant</h2><div class="miss">${s.miss.map(id=>{const it=ITEMS[id];if(!it)return '';return it.type==='n'?`<div><b>${esc(it.t)}</b>${esc(it.k)}</div>`:`<div><b>${esc(it.q)}</b>${esc(it.o[it.a])} : ${esc(it.e)}</div>`}).join('')}</div>`:''}`;
+ $('#bar').innerHTML=`<div><button class="btn" id="more">Encore 5</button><button class="btn pri" id="finish">Terminer</button></div>`;
+}
+let q='';
+function fiches(){
+ $('#app').className='';
+ const t=q.trim().toLowerCase();
+ const hl=s=>{s=esc(s);if(!t)return s;const e=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(e,'gi'),m=>`<mark>${m}</mark>`)};
+ const dots=id=>{const b=prog(id)?prog(id).b:0;return `<span class="dots" aria-label="Niveau ${b} sur 5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'on':''}"></i>`).join('')}</span>`};
+ let html='';
+ for(const c of scopeCats()){
+  const secs=D[c].sec.map(([s,ns])=>[s,ns.filter(n=>!t||n.join(' ').toLowerCase().includes(t))]).filter(x=>x[1].length);
+  if(!secs.length)continue;
+  html+=`<h2>${esc(D[c].name)}</h2>`+secs.map(([s,ns])=>`<details${t?' open':''}><summary>${esc(s)}<span>${ns.length}</span></summary>${ns.map(([tt,k,p,m])=>`<div class="n"><b>${hl(tt)}${dots('n|'+c+'|'+tt)}</b><p>${hl(k)}</p>${p?`<div class="trap"><b>Piège</b>${hl(p)}</div>`:''}${m?`<div class="memo"><b>Mémo</b>${hl(m)}</div>`:''}</div>`).join('')}</details>`).join('');
+ }
+ $('#app').innerHTML=chips()+`<input type="search" id="find" placeholder="Rechercher : S3, Multi-AZ, RAG…" aria-label="Rechercher" value="${esc(q)}"><div id="list">${html||'<p>Aucun résultat.</p>'}</div>`;
+ $('#bar').innerHTML=tabs('fiches');
+}
+function pieges(){
+ $('#app').className='';
+ const L=Object.values(ITEMS).filter(it=>inScope(it)&&it.p);
+ $('#app').innerHTML=chips()+`<h2>Pièges d’examen</h2><p style="color:var(--mut);font-size:15px;margin-top:-4px">Touche un piège pour voir la notion complète.</p>`+L.map(it=>`<div class="pi"><button data-pi="${esc(it.id)}" aria-expanded="false"><div class="c">${esc(D[it.cat].tab)} · ${esc(it.t)}</div><div class="p">${esc(it.p)}</div><div class="r" hidden>${esc(it.k)}${it.m?`<br><i>Mémo : ${esc(it.m)}</i>`:''}</div></button></div>`).join('');
+ $('#bar').innerHTML=`<div style="margin-bottom:8px"><button class="btn pri" id="trapsess">QCM sur ces pièges · 5 questions</button></div>`+tabs('pieges');
+}
+let armed=false,armT;
+function progres(){
+ $('#app').className='';
+ const rows=CATS.map(c=>{const L=Object.values(ITEMS).filter(it=>it.cat===c);const m=L.filter(it=>prog(it.id)&&prog(it.id).b>=3).length,seen=L.filter(it=>prog(it.id)).length;const p=Math.round(m/L.length*100);
+  return `<div class="pg"><div class="l">${esc(D[c].name)}<span>${p} %</span></div><div class="track"><i style="width:${p}%"></i></div><small>${seen}/${L.length} vues · ${m} maîtrisées (niveau 3+) · ${esc(D[c].info)}</small>${D[c].dom.length?`<div class="doms">Poids à l’examen : ${D[c].dom.map(([n,w])=>esc(n)+' '+w+' %').join(' · ')}</div>`:''}</div>`}).join('');
+ $('#app').innerHTML=`<h2>Progrès</h2><p style="color:var(--mut);font-size:15px;margin-top:-4px">Une notion « maîtrisée » a été réussie au moins 3 fois à des jours d’intervalle (1 j, 3 j, 7 j, 16 j, 35 j).</p>${rows}
+ <h2>Réglages</h2>
+ <label class="field">Date de ton examen SAA<input type="date" id="exam" value="${esc(st.exam)}"></label>
+ <label class="field">Objectif par jour<select id="goal">${[10,20,30,50].map(n=>`<option ${st.goal===n?'selected':''}>${n}</option>`).join('')}</select></label>
+ <button class="danger" id="reset">${armed?'Confirmer la remise à zéro':'Remettre la progression à zéro'}</button>
+ <p class="foot">Contenu vérifié le 15/12/2026 sur les guides d’examen et la documentation AWS officiels (CLF-C02, SAA-C03, AIF-C01, AIP-C01). Aucune CLF-C03 ni SAA-C04 annoncée à cette date : surveille aws.amazon.com/certification/coming-soon avant ton examen. Ta progression reste sur cet appareil.</p>`;
+ $('#bar').innerHTML=tabs('progres');
+}
+// ---------- routing ----------
+const VIEWS={reviser:home,session,fiches,pieges,progres};
+function go(v){if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render()}
+function render(){
+ let h=location.hash.slice(1);
+ if(CATS.includes(h)){st.scope=h;save();h='reviser'}
+ (VIEWS[h]||home)();
+}
+window.addEventListener('hashchange',render);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+// ---------- events ----------
+document.body.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='theme'){st.theme={auto:'light',light:'dark',dark:'auto'}[st.theme];save();applyTheme();return}
+ if(b.dataset.go){go(b.dataset.go);return}
+ if(b.dataset.scope){st.scope=b.dataset.scope;save();render();return}
+ if(b.dataset.dur){st.dur=+b.dataset.dur;save();home();return}
+ if(b.id==='start'||b.id==='newsess'){build(st.dur);return}
+ if(b.id==='resume'){go('session');return}
+ if(b.id==='fails'){build(st.dur,true);return}
+ if(b.id==='trapsess'){const L=shuf(Object.values(ITEMS).filter(it=>inScope(it)&&it.p)).slice(0,5);st.sess={ids:L.map(x=>x.id),i:0,req:{},ok:0,ko:0,miss:[],t:Date.now()};save();cur=null;go('session');return}
+ if(b.id==='quit'||b.id==='finish'){if(b.id==='finish')st.sess=null;save();go('reviser');return}
+ if(b.id==='more'){build(5);return}
+ if(b.id==='reveal'||b.id==='reveal2'){cur.rev=true;session();return}
+ if(b.dataset.r!=null){grade(cur.id,+b.dataset.r);st.sess.i++;st.sess.t=Date.now();save();session();return}
+ if(b.dataset.o!=null&&cur&&cur.pick==null){cur.pick=+b.dataset.o;const ok=cur.opts[cur.pick].ok;grade(cur.id,ok?2:0);try{navigator.vibrate&&navigator.vibrate(ok?10:[30,40,30])}catch(x){}session();return}
+ if(b.id==='next'){st.sess.i++;st.sess.t=Date.now();save();session();return}
+ if(b.dataset.pi){const r=b.querySelector('.r');r.hidden=!r.hidden;b.setAttribute('aria-expanded',!r.hidden);return}
+ if(b.id==='reset'){if(!armed){armed=true;progres();clearTimeout(armT);armT=setTimeout(()=>{armed=false;if(location.hash==='#progres')progres()},5000)}else{armed=false;st.n={};st.sess=null;st.day={d:today(),done:0};st.streak={n:0,last:0};save();progres()}return}
+});
+document.body.addEventListener('input',e=>{if(e.target.id==='find'){q=e.target.value;const p=e.target.selectionStart;fiches();const f=$('#find');f.focus();f.setSelectionRange(p,p)}});
+document.body.addEventListener('change',e=>{if(e.target.id==='exam'){st.exam=e.target.value;save()}if(e.target.id==='goal'){st.goal=+e.target.value;save()}});
+applyTheme();render();
+}
+</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
