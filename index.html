@@ -619,6 +619,48 @@ cloud:{
 'Moindre privilège et zero trust':'Ne fais confiance à rien par défaut, même en interne.'}
 };
 
+const X={
+fde:[
+['Découverte et cadrage',[
+['Atelier de cadrage','Faire raconter le processus actuel, chiffrer le coût du problème, choisir UN cas d’usage et ses vraies questions.','Vouloir tout ingérer dès la semaine 1 = échec garanti.','','Un petit périmètre bien mesuré bat un grand lac de données.'],
+['Métrique de succès','Un chiffre métier mesurable avant de coder : taux de réponse correcte, temps gagné, coût par requête.','« Le client est content » n’est pas une métrique.','','Pas de métrique, pas de mission.'],
+['Gérer les attentes','Montrer tôt une démo honnête, avec ses erreurs ; annoncer ce que l’IA ne fera pas.','','','Promettre moins, livrer plus.'],
+['Données et DPO','Lister les données sensibles, la résidence (profil Geo EU), la non-utilisation des données pour l’entraînement chez Bedrock.','','','Le DPO dit oui quand il comprend où vont les données.']]],
+['RAG en production',[
+['Parsing des documents','Parsing par modèle de fondation ou Bedrock Data Automation pour les PDF complexes (tableaux, images).','Un mauvais parsing casse le RAG avant même le découpage.','','Garbage in, garbage out.'],
+['Stratégies de découpage','Fixe, hiérarchique (parent/enfant), sémantique (coûte des appels au modèle), ou pas de découpage.','Sans découpage, tu perds le numéro de page dans les citations.','','Le découpage décide de ce que le modèle peut lire.'],
+['Filtre de métadonnées','Filtrer par client, date, langue au moment du Retrieve. Isolation multi-client imposée côté serveur.','Jamais l’isolation par le prompt.','','L’isolation se code dans le filtre, jamais dans le prompt.'],
+['Changer de modèle d’embedding','Les vecteurs ne sont pas compatibles entre modèles : il faut tout réindexer.','','','Nouvel embedding = nouvel index.'],
+['GraphRAG','Knowledge Base avec Neptune Analytics : relie les entités pour les questions multi-sauts.','','','Les relations répondent là où les passages isolés échouent.'],
+['Fidélité (faithfulness)','La réponse ne dit que ce que contiennent les sources récupérées. Se mesure avec l’évaluation RAG de Bedrock.','Bonne réponse ≠ réponse fidèle aux sources.','','Fidèle aux sources, sinon c’est une hallucination.']]],
+['Agents et orchestration',[
+['Boucle tool use','stopReason = tool_use → ton code exécute l’outil → renvoie toolResult → le modèle continue.','','','Le modèle demande, ton code exécute, le modèle conclut.'],
+['Bedrock Flows et Prompt Management','Prompt Management : prompts versionnés avec variables. Flows : chaîne visuelle prompt + KB + Lambda, avec alias.','','','Un prompt se versionne comme du code.'],
+['Step Functions + Bedrock','Intégration directe Bedrock, Distributed Map pour traiter des milliers de documents, callback pour validation humaine.','Limiter MaxConcurrency pour ne pas déclencher le throttling.','','Ton terrain : Step Functions orchestre, Bedrock pense.'],
+['AgentCore Policy','Règles déterministes (Cedar) sur les appels d’outils via le Gateway, avec mode LOG_ONLY pour tester.','','','Le prompt suggère, la policy interdit.']]],
+['Exploitation',[
+['Throttling Bedrock','ThrottlingException : backoff exponentiel + jitter, cross-region inference, quotas, tier ou PT.','Réessayer sans attente aggrave le throttling.','','Attends, étale, répartis.'],
+['Erreurs fréquentes','ValidationException (400) : requête mal formée. AccessDeniedException (403) : droits IAM ou accès au modèle.','','','400 = ta requête ; 403 = tes droits.'],
+['Intelligent prompt routing','Envoie chaque requête au modèle le moins cher capable de répondre, dans une même famille.','Optimisé surtout pour l’anglais.','','Petit modèle d’abord, gros modèle si besoin.'],
+['Application inference profiles','Profils taggés par client ou projet pour suivre et refacturer les coûts Bedrock.','','','Ce qui n’est pas taggé ne se refacture pas.']]]
+],
+cloud:[
+['Données (suite)',[
+['Niveaux d’isolation','Read uncommitted, read committed, repeatable read, serializable : plus isolé = moins d’anomalies, moins de débit.','','','Plus c’est isolé, plus c’est sûr et lent.'],
+['Partitionnement et clé chaude','Répartir les données par clé ; une clé trop sollicitée (hot partition) limite tout le débit.','DynamoDB : choisir une clé de partition à forte cardinalité.','','Une mauvaise clé, et tout le trafic tape au même endroit.'],
+['Formats analytiques','Parquet colonne + partitionnement par date dans S3 : Athena scanne et coûte beaucoup moins.','','','Colonnes + partitions = facture Athena divisée.'],
+['Sauvegarde et PITR','Snapshots + restauration à un instant précis (RDS, DynamoDB). Tester la restauration, pas seulement la sauvegarde.','','','Une sauvegarde jamais restaurée n’existe pas.']]],
+['Fiabilité et exploitation',[
+['SLI, SLO, SLA','SLI : la mesure. SLO : l’objectif interne. SLA : l’engagement contractuel. 99,9 % = ~43 min d’indisponibilité par mois.','','','On mesure (SLI), on vise (SLO), on promet (SLA).'],
+['Bulkhead','Isoler les ressources (pools, files, comptes) pour qu’une panne ne coule pas tout le système.','','','Une cloison étanche par fonction.'],
+['Back-pressure et rate limiting','Ralentir ou refuser quand le système sature : files bornées, throttling par client, 429.','','','Mieux vaut refuser poliment que tomber pour tous.'],
+['Stabilité statique','Prévoir assez de capacité dans chaque AZ pour survivre à la perte d’une AZ sans rien changer.','','','Pendant la panne, on ne déploie rien : tout est déjà là.']]],
+['Sécurité applicative',[
+['OWASP essentiels','Injection SQL, XSS, SSRF, contrôle d’accès cassé. Requêtes paramétrées, validation, moindre privilège.','SSRF sur EC2 : imposer IMDSv2.','','Ne fais jamais confiance à une entrée.'],
+['Secrets','Jamais dans le code ni les variables en clair : Secrets Manager ou Parameter Store, rotation, accès IAM.','','','Un secret dans Git est un secret public.']]]
+]};
+for(const c in X)for(const [s,ns] of X[c]){D[c].sec.push([s,ns.map(n=>n.slice(0,4))]);P[c]=P[c]||{};for(const n of ns)P[c][n[0]]=n[4]}
+
 const Q={};
 Q.clf=[
 ["Une entreprise exécute une application sur des instances Amazon EC2. Selon le modèle de responsabilité partagée AWS, qui doit appliquer les correctifs du système d’exploitation invité ?",["AWS","Le client","AWS et le client, à parts égales","Le fournisseur de l’AMI utilisée"],1,"Sur EC2, service IaaS, le système d’exploitation invité relève toujours du client.","q|clf|Selon le modèle de responsabilité partagée, qui patche l’OS d’une inst"],
@@ -1040,6 +1082,7 @@ function home(){
  const traps=Object.values(ITEMS).filter(it=>inScope(it)&&it.p).length;
  $('#app').className='';
  $('#app').innerHTML=`${chips()}
+ <p style="margin:0 0 10px;font-size:15px;color:var(--mut)">${(()=>{const L=Object.values(ITEMS).filter(inScope);return L.filter(x=>x.type==='q').length+' questions d’examen + '+L.filter(x=>x.type==='n').length+' questions de fiches'+(st.scope==='all'?' au total':' dans ce thème')})()}</p>
  <section class="hero"><div class="big">${due||Math.min(st.dur,nw)}</div><p>${due?(due>1?'questions à revoir':'question à revoir')+' · '+nw+' nouvelles en réserve':'nouvelles questions · rien à revoir'} · ~${Math.max(2,Math.round(st.dur*0.4))} min</p>
  <div class="goal"><div class="l"><span>Aujourd’hui</span><span>${st.day.done}/${st.goal}</span></div><div class="track"><i style="width:${Math.min(100,st.day.done/st.goal*100)}%"></i></div></div>
  ${examLine()}${st.streak.n>1&&st.streak.last>=today()-1?`<div class="exam">${st.streak.n} jours d’affilée</div>`:''}</section>
@@ -1091,8 +1134,11 @@ function fiches(){
  let html='';
  for(const c of scopeCats()){
   const secs=D[c].sec.map(([s,ns])=>[s,ns.filter(n=>!t||n.join(' ').toLowerCase().includes(t))]).filter(x=>x[1].length);
-  if(!secs.length)continue;
-  html+=`<h2>${esc(D[c].name)}</h2>`+secs.map(([s,ns])=>`<details${t?' open':''}><summary>${esc(s)}<span>${ns.length}</span></summary>${ns.map(([tt,k,p,m])=>`<div class="n"><b>${hl(tt)}${dots('n|'+c+'|'+tt)}</b><p>${hl(k)}</p>${p?`<div class="trap"><b>Piège</b>${hl(p)}</div>`:''}${m?`<div class="memo"><b>Mémo</b>${hl(m)}</div>`:''}</div>`).join('')}</details>`).join('');
+  const qs=D[c].quiz.filter(x=>!t||(x[0]+' '+x[1][x[2]]+' '+x[3]).toLowerCase().includes(t));
+  if(!secs.length&&!qs.length)continue;
+  html+=`<h2>${esc(D[c].name)}<span style="display:block;font-size:15px;font-weight:500;color:var(--mut);margin-top:4px">${D[c].quiz.length} questions d’examen · ${D[c].sec.reduce((a,x)=>a+x[1].length,0)} fiches</span></h2>`
+  +(qs.length?`<details${t?' open':''}><summary>Questions d’examen<span>${qs.length}</span></summary>${qs.map((x,i)=>`<div class="n"><b>${i+1}. ${hl(x[0])}</b><p style="margin-top:6px">✓ ${hl(x[1][x[2]])}</p><div class="memo">${hl(x[3])}</div></div>`).join('')}</details>`:'')
+  +secs.map(([s,ns])=>`<details${t?' open':''}><summary>${esc(s)}<span>${ns.length}</span></summary>${ns.map(([tt,k,p,m])=>`<div class="n"><b>${hl(tt)}${dots('n|'+c+'|'+tt)}</b><p>${hl(k)}</p>${p?`<div class="trap"><b>Piège</b>${hl(p)}</div>`:''}${m?`<div class="memo"><b>Mémo</b>${hl(m)}</div>`:''}</div>`).join('')}</details>`).join('');
  }
  $('#app').innerHTML=chips()+`<input type="search" id="find" placeholder="Rechercher : S3, Multi-AZ, RAG…" aria-label="Rechercher" value="${esc(q)}"><div id="list">${html||'<p>Aucun résultat.</p>'}</div>`;
  $('#bar').innerHTML=tabs('fiches');
